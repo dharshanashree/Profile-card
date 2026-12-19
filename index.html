@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C0C0C">
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch {}
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    })();
+  </script>
+  <title>Dharshana Shree JR — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0C0C0C; --card: #17171f; --panel: #20202b; --text: #f1f1f8;
+      --muted: #a8a8bc; --line: #333341; --chip: #29243b; --accent: #c9b8ff;
+      --glow: rgba(125, 77, 235, .21); --shadow: 0 24px 80px rgba(0,0,0,.34);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #e8eef3; --card: #fff; --panel: #f1f5f8; --text: #203142;
+      --muted: #526476; --line: #d2dee8; --chip: #e3edf5; --accent: #345c7c;
+      --glow: rgba(103, 143, 177, .17); --shadow: 0 24px 70px rgba(37,63,86,.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; background: var(--bg); color: var(--text); font-family: 'Kanit', system-ui, sans-serif; }
+    body { display: grid; place-items: center; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 12%, var(--glow), transparent 55%); }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { position: relative; width: min(100% - 32px, 620px); margin: 0 auto; padding: 32px 0; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav button, .theme, .close { color: var(--muted); border: 1px solid transparent; background: transparent; border-radius: 999px; padding: 9px 14px; font-weight: 500; }
+    .nav button:hover, .theme:hover, .close:hover { color: var(--text); background: var(--panel); border-color: var(--line); }
+    .theme { display: inline-flex; align-items: center; gap: 7px; border-color: var(--line); background: var(--card); font-size: .9rem; white-space: nowrap; }
+    .theme svg, .social svg { width: 19px; height: 19px; }
+    .card { border: 1px solid var(--line); border-radius: 28px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+    .portrait-stage { height: clamp(220px, 48vw, 290px); position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 50% 76%, var(--glow), transparent 66%), var(--panel); border-bottom: 1px solid var(--line); }
+    .portrait-stage::before, .portrait-stage::after { content: ''; position: absolute; width: 250px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .portrait-stage::after { width: 340px; }
+    .card-content { text-align: center; padding: 24px clamp(18px, 5vw, 44px) 32px; }
+    h1 { margin: 0 0 9px; font-size: clamp(1.85rem, 6vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere; }
+    .role, .skill { display: inline-block; color: var(--accent); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; font-weight: 500; }
+    .role { padding: 5px 15px; font-size: .94rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #role-text { display: inline-block; }
+    .bio { color: var(--muted); max-width: 445px; margin: 16px auto 0; line-height: 1.55; font-weight: 400; }
+    .skills { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .skill { padding: 6px 13px; font-size: .9rem; }
+    .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .contact-btn { border: 0; border-radius: 999px; padding: 11px 24px; color: white; background: linear-gradient(115deg, #6035bd, #a22fa0 65%, #b94b25); font-weight: 600; }
+    .social { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--text); text-decoration: none; background: var(--panel); }
+    .social:hover, .resume:hover { color: var(--accent); border-color: var(--accent); }
+    .resume { display: inline-block; margin-top: 17px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+    dialog { width: min(100% - 32px, 440px); max-height: 85vh; overflow: auto; border: 1px solid var(--line); border-radius: 22px; padding: 24px; background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .dialog-head h2 { margin: 0; font-size: 1.5rem; }
+    .close { font-size: 1.5rem; line-height: 1; padding: 7px 12px; }
+    dialog p { color: var(--muted); line-height: 1.55; }
+    .email { display: inline-block; margin: 12px 0; color: var(--accent); overflow-wrap: anywhere; }
+    .copy-email { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; color: var(--text); background: var(--panel); }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--card); border-radius: 999px; padding: 9px 18px; box-shadow: var(--shadow); pointer-events: none; }
+    .toast:empty { display: none; }
+    .dialog-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; color: var(--accent); }
+    html, dialog { scrollbar-width: none; }
+    html::-webkit-scrollbar, dialog::-webkit-scrollbar { display: none; }
+    .greeting, .look-label { font-size: .72rem; font-weight: 700; letter-spacing: .18em; color: var(--accent); }
+    .greeting { margin: 0 0 5px; }
+    .look-label { display: inline-block; margin-top: 15px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; }
+    dialog { position: fixed; }
+    .dialog-kicker { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+    .detail-card { margin-top: 14px; padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+    .detail-card strong { display: block; color: var(--text); font-weight: 600; }
+    .detail-card p, .skill-detail span { font-size: .92rem; color: var(--muted); line-height: 1.45; }
+    .skill-list { display: grid; gap: 9px; margin-top: 14px; }
+    .skill-detail { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .skill-mark { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 11px; background: var(--chip); color: var(--accent); font-size: .75rem; font-weight: 700; }
+    .skill-detail strong { display: block; line-height: 1.25; }
+    .dialog-links a { padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; }
+    #about { border-top: 4px solid #8469cf; }
+    #skills { border-top: 4px solid #4f91a5; }
+    #contact { border-top: 4px solid #b3619c; }
+    @media (max-width: 420px) {
+      .shell { padding: 18px 0; }
+      .nav button, .theme { padding: 8px 9px; font-size: .85rem; }
+      .card { border-radius: 21px; }
+    }
+/* Hero portrait with magnet */
+.hero-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 400px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  touch-action: pan-y;
+}
+.hero-portrait-inner {
+  transition: transform 0.6s ease-in-out;
+  will-change: transform;
+}
+.hero-portrait-inner { position: relative; }
+.hero-portrait-inner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+#faceGl { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
+#faceProps { position: absolute; inset: 0; pointer-events: none; }
+#faceFly, #faceHand { position: absolute; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); }
+#faceFly { width: 6%; fill: #111; }
+#faceFly .wing { fill: rgba(220, 235, 255, .7); transform-origin: 16px 15px; animation: flap .05s linear infinite alternate; }
+#faceFly .wing.r { animation-direction: alternate-reverse; }
+@keyframes flap { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+#faceHand { width: 11%; fill: #fff; stroke: #0c0c0c; stroke-width: 1.4; stroke-linejoin: round; }
+#faceHand .grab { display: none; }
+#faceHand.shut .open { display: none; }
+#faceHand.shut .grab { display: block; }
+
+  </style>
+    <style>
+      .card {
+        transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transition: transform .45s ease-out;
+      }
+      .card.is-tilting { transition: transform .12s ease-out; }
+      .portrait-stage {
+        height: clamp(280px, 39vh, 350px);
+        background: radial-gradient(ellipse at 50% 44%, rgba(155, 121, 255, .34), transparent 64%), var(--card);
+      }
+      .portrait-stage::before {
+        inset: 27% 0 0;
+        width: auto; aspect-ratio: auto; border: 0; border-radius: 0;
+        transform: none;
+        background: linear-gradient(120deg, #373268, #7851a9 52%, #397d91);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+      }
+      .portrait-stage::after {
+        top: auto; bottom: 12px; width: 48%; height: 20px; aspect-ratio: auto;
+        border: 0; border-radius: 50%; transform: translateX(-50%);
+        background: rgba(12, 8, 28, .48); filter: blur(9px);
+      }
+      .hero-portrait-wrap { width: min(320px, 35vh, 75vw); top: 48%; }
+      .hero-portrait-inner img { max-height: none; }
+      .hero-portrait-inner { animation: portrait-float 4s ease-in-out infinite; }
+      @keyframes portrait-float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -6px; }
+      }
+      @media (max-width: 420px) {
+        .portrait-stage { height: 285px; }
+        .hero-portrait-wrap { width: min(255px, 72vw); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card, .card.is-tilting { transform: none; transition: none; }
+        .hero-portrait-inner, #faceFly .wing { animation: none; }
+        #faceGl { display: none; }
+        #faceFallback { visibility: visible !important; }
+      }
+      /* Keep the profile within the viewport while scaling its parts together. */
+      html, body { width: 100%; height: 100%; overflow: hidden; }
+      body { min-height: 100dvh; }
+      body::before {
+        inset: -12%;
+        background: radial-gradient(ellipse at 25% 25%, rgba(117, 75, 215, .19), transparent 36%),
+                    radial-gradient(ellipse at 78% 72%, rgba(54, 142, 170, .16), transparent 38%);
+        animation: ambient-drift 14s ease-in-out infinite alternate;
+      }
+      body::after {
+        content: ''; position: fixed; inset: 0; pointer-events: none;
+        background-image: radial-gradient(var(--line) 1px, transparent 1px);
+        background-size: 26px 26px; opacity: .55;
+        mask-image: radial-gradient(ellipse at center, transparent 18%, black 85%);
+      }
+      @keyframes ambient-drift {
+        from { transform: translate(-2%, -1%) scale(1); }
+        to { transform: translate(2%, 2%) scale(1.05); }
+      }
+      .shell { z-index: 1; padding: 0; }
+      .toolbar { margin-bottom: clamp(8px, 2dvh, 16px); }
+      .card { border-color: rgba(145, 125, 210, .35); }
+      .card { animation: card-arrive .65s ease-out both; }
+      dialog[open] { animation: dialog-arrive .22s ease-out both; }
+      @keyframes card-arrive {
+        from { opacity: 0; translate: 0 12px; }
+        to { opacity: 1; translate: 0 0; }
+      }
+      @keyframes dialog-arrive {
+        from { opacity: 0; translate: 0 8px; }
+        to { opacity: 1; translate: 0 0; }
+      }
+      .portrait-stage::before {
+        background: repeating-linear-gradient(125deg, transparent 0 22px, rgba(255,255,255,.045) 23px 24px),
+                    linear-gradient(120deg, #373268, #7851a9 52%, #397d91);
+      }
+      .card-content { padding-top: clamp(12px, 2.5dvh, 24px); padding-bottom: clamp(14px, 3dvh, 32px); }
+      .greeting { letter-spacing: .24em; }
+      .role::before {
+        content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px;
+        border-radius: 50%; background: #65b89c; box-shadow: 0 0 9px #65b89c;
+        vertical-align: 1px;
+      }
+      .skill, .social, .contact-btn { transition: transform .2s ease, box-shadow .2s ease; }
+      .contact-btn:hover, .social:hover, .skill:hover { transform: translateY(-2px); box-shadow: 0 5px 14px var(--glow); }
+      .look-label { margin-top: 10px; }
+      dialog { scrollbar-width: thin; }
+      @media (max-width: 600px), (max-height: 760px) {
+        .portrait-stage { height: clamp(155px, 34dvh, 260px); }
+        .hero-portrait-wrap { width: min(235px, 30dvh, 68vw); }
+        .card-content { padding: 12px clamp(14px, 4vw, 30px) 16px; }
+        h1 { font-size: clamp(1.65rem, 5.5vw, 2.4rem); margin-bottom: 5px; }
+        .bio { margin-top: 9px; font-size: .95rem; line-height: 1.35; }
+        .look-label { margin-top: 7px; padding: 3px 9px; }
+        .skills { margin-top: 12px; padding-top: 10px; }
+        .skills h2 { margin-bottom: 7px; }
+        .actions { margin-top: 12px; }
+        .resume { margin-top: 8px; }
+      }
+      @media (max-height: 600px) {
+        .toolbar { margin-bottom: 6px; }
+        .portrait-stage { height: 28dvh; }
+        .hero-portrait-wrap { width: min(24dvh, 180px, 65vw); }
+        .card-content { padding-top: 7px; padding-bottom: 8px; }
+        .greeting, .look-label { font-size: .62rem; }
+        .bio { margin-top: 5px; }
+        .skills, .actions { margin-top: 7px; }
+        .skills { padding-top: 6px; }
+        .resume { margin-top: 4px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before { animation: none; }
+        .card, dialog[open] { animation: none; }
+        .skill, .social, .contact-btn { transition: none; }
+        .contact-btn:hover, .social:hover, .skill:hover { transform: none; }
+      }
+    </style>
+  <style>
+    body {
+      background: radial-gradient(ellipse at 50% 0%, rgba(115,124,173,.28), transparent 48%),
+                  radial-gradient(ellipse at 95% 95%, rgba(54,124,142,.2), transparent 42%), var(--bg);
+    }
+    :root { --card: #19242e; --panel: #263746; --text: #d2dfe8; --muted: #adbfcd; --line: #405364; --chip: #293b4b; --accent: #b9d8ed; }
+    :root[data-theme="light"] { --card: #fff; --panel: #f1f5f8; --text: #203142; --muted: #526476; --line: #d2dee8; --chip: #e3edf5; --accent: #345c7c; }
+    .shell { width: min(100% - 32px, 765px); padding: clamp(48px, 12dvh, 110px) 0 12px; }
+    .card { overflow: visible; border-radius: 30px; border-color: var(--line); }
+    .portrait-stage {
+      height: min(38dvh, 350px); isolation: isolate; overflow: visible;
+      background: transparent; border-bottom: 1px solid var(--line);
+    }
+    .portrait-stage::before {
+      inset: 0; border-radius: 29px 29px 0 0;
+      background: repeating-radial-gradient(ellipse at 72% 125%, transparent 0 22px, rgba(199,225,255,.22) 23px 25px, transparent 26px 32px),
+                  linear-gradient(115deg, #202f50, #42639a 57%, #34899a);
+    }
+    .portrait-stage::after { bottom: 12%; width: 36%; height: 20px; filter: blur(10px); background: rgba(8,20,42,.52); }
+    .hero-portrait-wrap {
+      width: min(380px, 43dvh, 65vw); top: 0;
+      transform: translate(-50%, -28%);
+      filter: drop-shadow(0 0 18px rgba(174,203,255,.28));
+    }
+    .brand {
+      position: absolute; z-index: 20; top: 20px; left: 24px;
+      color: #e2eff9; font-weight: 700; letter-spacing: .14em; font-size: .9rem;
+    }
+    .brand span { font-weight: 400; }
+    .toolbar {
+      position: absolute; z-index: 20; right: 16px; bottom: 13px; margin: 0;
+      padding: 3px; gap: 3px; border-radius: 999px; background: rgba(18,39,62,.82);
+      color: #e2eff9; border: 1px solid rgba(210,230,248,.18);
+    }
+    .toolbar .nav { flex-wrap: nowrap; gap: 0; }
+    .toolbar .nav button, .toolbar .theme { color: #e2eff9; border: 0; background: transparent; padding: 8px 12px; }
+    .toolbar .nav button:hover, .toolbar .theme:hover { background: rgba(255,255,255,.12); }
+    .toolbar .theme { border: 1px solid rgba(210,230,248,.25); padding: 8px; }
+    .theme #theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .card-content { text-align: left; padding: clamp(16px, 2.5dvh, 24px) clamp(20px, 3.2vw, 36px) clamp(18px, 3dvh, 30px); }
+    .card-content h1 { font-size: clamp(1.8rem, 5vw, 3.25rem); font-weight: 800; }
+    :root:not([data-theme="light"]) .card-content h1 {
+      color: #c6d7e4;
+      background: linear-gradient(#e0ebf3, #9fb6c9);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .card-content .bio { max-width: 660px; margin-left: 0; }
+    .card-content .chips, .card-content .actions { justify-content: flex-start; }
+    .card-content .look-label { margin-top: 7px; }
+    .card-content .skills h2 { text-transform: uppercase; letter-spacing: .14em; font-size: .82rem; }
+    .card-content .actions { margin-top: 16px; }
+    @media (max-width: 600px) {
+      .card { border-radius: 22px; }
+      .portrait-stage { height: min(33dvh, 250px); }
+      .portrait-stage::before { border-radius: 21px 21px 0 0; }
+      .hero-portrait-wrap { width: min(255px, 34dvh, 65vw); }
+      .brand { top: auto; bottom: 20px; left: 12px; font-size: .72rem; }
+      .brand span { display: none; }
+      .toolbar { right: 8px; bottom: 8px; }
+      .toolbar .nav button { padding: 7px 8px; font-size: .85rem; }
+      .toolbar .theme { padding: 6px; }
+      .card-content { padding: 12px 16px 16px; }
+    }
+    @media (max-height: 600px) {
+      .shell { padding-top: 9dvh; padding-bottom: 4px; }
+      .portrait-stage { height: 27dvh; }
+      .hero-portrait-wrap { width: min(26dvh, 180px, 55vw); transform: translate(-50%, -22%); }
+      .card-content { padding-top: 6px; padding-bottom: 8px; }
+      .card-content .look-label { margin-top: 2px; }
+      .card-content .actions { margin-top: 6px; }
+      .toolbar { bottom: 5px; }
+    }
+    .shell { width: min(100% - 28px, 620px); padding: clamp(36px, 8dvh, 76px) 0 8px; }
+    .portrait-stage { height: clamp(160px, 29dvh, 245px); }
+    .hero-portrait-wrap { width: min(235px, 27dvh, 54vw); transform: translate(-50%, -25%); }
+    .portrait-stage::after { bottom: 20%; height: 13px; }
+    .card-content { padding: 14px clamp(16px, 3vw, 26px) 16px; }
+    .card-content h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); }
+    .card-content .bio { margin: 8px 0 0; line-height: 1.35; font-size: .95rem; }
+    .card-content .look-label { margin-top: 5px; padding: 3px 8px; }
+    .card-content .skills { margin-top: 10px; padding-top: 10px; }
+    .card-content .skills h2 { margin-bottom: 6px; }
+    .card-content .actions { margin-top: 10px; }
+    .card-content .resume { margin-top: 6px; }
+    .toolbar { bottom: 8px; right: 10px; }
+    .brand { top: 14px; left: 16px; }
+    .brand span { display: inline; }
+    @media (max-width: 600px) {
+      .shell { padding-top: clamp(36px, 8dvh, 66px); }
+      .brand { top: 10px; bottom: auto; left: 10px; }
+      .brand span { display: none; }
+      .toolbar { right: 6px; bottom: 6px; }
+      .toolbar .nav button { padding: 6px 7px; }
+      .toolbar .theme { padding: 5px; }
+      .card-content { padding: 10px 14px 12px; }
+    }
+    @media (max-height: 600px) {
+      .shell { padding-top: 7dvh; padding-bottom: 3px; }
+      .portrait-stage { height: 26dvh; min-height: 110px; }
+      .hero-portrait-wrap { width: min(21dvh, 150px, 48vw); }
+      .card-content { padding-top: 5px; padding-bottom: 6px; }
+    }
+  </style>
+  <style>
+    .shell { width: min(100% - 28px, 620px); padding-top: clamp(48px, 10dvh, 90px); }
+    body::before {
+      background: radial-gradient(ellipse at 24% 25%, rgba(47,157,162,.20), transparent 36%),
+                  radial-gradient(ellipse at 78% 72%, rgba(188,104,125,.15), transparent 38%);
+    }
+    .card {
+      border-color: rgba(125, 184, 195, .35);
+      box-shadow: 0 22px 70px rgba(0,0,0,.28), 0 0 35px rgba(52,158,165,.12);
+    }
+    .portrait-stage { height: min(34dvh, 285px); }
+    .portrait-stage::before {
+      background: radial-gradient(ellipse at 50% 28%, rgba(240,160,134,.35), transparent 47%),
+                  linear-gradient(120deg, #173f50, #354b80 53%, #785472 100%);
+    }
+    .wave-banner {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+      border-radius: 29px 29px 0 0; color: #b8e9ef; opacity: .38;
+    }
+    .wave-drift { animation: wave-flow 14s linear infinite; }
+    @keyframes wave-flow { from { transform: translateX(0); } to { transform: translateX(-160px); } }
+    .hero-portrait-wrap {
+      width: min(290px, 32dvh, 65vw);
+      filter: drop-shadow(0 0 20px rgba(129,224,224,.35));
+    }
+    .toolbar { right: auto; left: 50%; transform: translateX(-50%); bottom: 8px; }
+    .card-content { text-align: center; }
+    .card-content .bio { margin: 8px auto 0; }
+    .card-content .chips, .card-content .actions { justify-content: center; }
+    .contact-btn { background: linear-gradient(115deg, #5b3dbb, #a23d91 62%, #cb684b); }
+    @media (max-width: 600px) {
+      .portrait-stage { height: min(35dvh, 265px); }
+      .hero-portrait-wrap { width: min(260px, 32dvh, 65vw); }
+      .wave-banner { border-radius: 21px 21px 0 0; }
+      .brand { font-size: .65rem; }
+    }
+    @media (max-height: 600px) {
+      .shell { padding-top: 7dvh; }
+      .portrait-stage { height: 30dvh; min-height: 0; }
+      .hero-portrait-wrap { width: min(170px, 24dvh, 55vw); }
+      .toolbar { bottom: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wave-drift { animation: none; } }
+  </style>
+  <style>
+    .shell { width: min(100% - 32px, 550px); padding-top: clamp(70px, 15dvh, 140px); }
+    .portrait-stage { height: min(32dvh, 270px); }
+    .hero-portrait-wrap {
+      width: min(340px, 38dvh, 68vw);
+      transform: translate(-50%, -38%);
+      filter: drop-shadow(0 0 24px rgba(129,224,224,.4));
+    }
+    .card-content { padding: 12px 18px 15px; }
+    .card-content h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); }
+    .card-content .skills { margin-top: 9px; padding-top: 8px; }
+    .card-content .actions { margin-top: 9px; }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 28px, 550px); padding-top: clamp(65px, 13dvh, 110px); }
+      .portrait-stage { height: min(32dvh, 235px); }
+      .hero-portrait-wrap { width: min(285px, 36dvh, 74vw); transform: translate(-50%, -35%); }
+      .card-content { padding: 10px 14px 12px; }
+    }
+    @media (max-height: 600px) {
+      .shell { padding-top: 11dvh; }
+      .portrait-stage { height: 30dvh; }
+      .hero-portrait-wrap { width: min(200px, 34dvh, 58vw); }
+    }
+  </style>
+  <style>
+    :root {
+      --bg: #16090e; --card: #32141d; --panel: #461d28; --text: #ffe4e7;
+      --muted: #e0abb4; --line: #69313d; --chip: #542330; --accent: #ffb8c2;
+      --glow: rgba(223, 65, 91, .22); --shadow: 0 24px 70px rgba(25, 0, 8, .42);
+    }
+    :root[data-theme="light"] {
+      --bg: #f8e3e6; --card: #fff0f1; --panel: #f9dce1; --text: #551322;
+      --muted: #804451; --line: #e9b8c1; --chip: #f7d2d9; --accent: #9c2440;
+      --glow: rgba(206, 58, 83, .18); --shadow: 0 24px 70px rgba(113, 25, 46, .18);
+    }
+    body {
+      background: radial-gradient(ellipse at 50% 0%, rgba(230,99,116,.25), transparent 48%),
+                  radial-gradient(ellipse at 95% 95%, rgba(145,25,53,.24), transparent 42%), var(--bg);
+    }
+    body::before {
+      background: radial-gradient(ellipse at 24% 25%, rgba(226,76,99,.19), transparent 36%),
+                  radial-gradient(ellipse at 78% 72%, rgba(150,31,61,.16), transparent 38%);
+    }
+    .shell { width: min(100% - 32px, 510px); }
+    .card {
+      background: linear-gradient(155deg, var(--panel), var(--card) 52%, var(--card));
+      border-color: var(--line);
+      box-shadow: var(--shadow), 0 0 32px rgba(199, 47, 76, .18);
+    }
+    .portrait-stage::before {
+      background: radial-gradient(ellipse at 50% 25%, rgba(255,186,177,.48), transparent 50%),
+                  linear-gradient(120deg, #762039, #bd3d51 53%, #68172d);
+    }
+    .wave-banner { color: #ffcbd1; }
+    .toolbar { background: rgba(86, 17, 39, .86); }
+    .hero-portrait-wrap { filter: drop-shadow(0 0 24px rgba(255,128,142,.42)); }
+    :root:not([data-theme="light"]) .card-content h1 {
+      background: linear-gradient(#ffe5e8, #efa6b4);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .contact-btn { background: linear-gradient(115deg, #a51543, #d93750 60%, #a51e39); }
+    #about, #skills, #contact { border-top-color: #d74b65; }
+    @media (max-width: 600px) { .shell { width: min(100% - 28px, 510px); } }
+  </style>
+  <style>
+    body { font-family: 'Manrope', system-ui, sans-serif; }
+    body::after { display: none; }
+    .shell { width: min(100% - 32px, 710px); padding: clamp(95px, 19dvh, 185px) 0 10px; }
+    .card {
+      background: linear-gradient(160deg, var(--panel), var(--card) 45%, var(--card));
+      border: 1px solid rgba(235, 157, 173, .35);
+      box-shadow: 0 26px 65px rgba(24,0,8,.36), inset 0 1px 0 rgba(255,221,228,.12);
+    }
+    .portrait-stage { height: min(25dvh, 230px); }
+    .portrait-stage::before {
+      background: radial-gradient(ellipse at 50% 24%, #f19b9e 0%, rgba(226,100,116,.56) 23%, transparent 53%),
+                  radial-gradient(ellipse at 90% 0%, rgba(255,181,170,.24), transparent 45%),
+                  linear-gradient(145deg, #5e1930 0%, #9f3149 47%, #481020 100%);
+      box-shadow: inset 0 1px 0 rgba(255,221,225,.35), inset 0 -18px 35px rgba(50,0,15,.2);
+    }
+    .wave-banner { display: none; }
+    .portrait-stage::after { bottom: 13%; width: 32%; height: 14px; }
+    .hero-portrait-wrap {
+      width: min(340px, 38dvh, 55vw);
+      transform: translate(-50%, -52%);
+      filter: drop-shadow(0 0 22px rgba(255,174,164,.38));
+    }
+    .brand { top: 15px; left: 22px; font-size: .78rem; letter-spacing: .16em; }
+    .toolbar { bottom: 7px; background: rgba(66,14,31,.82); backdrop-filter: blur(12px); }
+    .card-content { padding: 14px 24px 18px; }
+    .greeting { font-size: .65rem; letter-spacing: .2em; }
+    .card-content h1 { font-size: clamp(1.75rem, 4.5vw, 2.65rem); letter-spacing: -.055em; }
+    .role { font-weight: 700; font-size: .85rem; letter-spacing: .025em; }
+    .card-content .bio { max-width: 570px; font-size: .92rem; margin-top: 8px; }
+    .card-content .skills { margin-top: 11px; padding-top: 9px; }
+    .card-content .skills h2 { margin-bottom: 6px; }
+    .card-content .actions { margin-top: 10px; gap: 9px; }
+    .actions .resume {
+      margin: 0; padding: 8px 14px; border: 1px solid var(--line);
+      border-radius: 999px; text-decoration: none; font-size: .83rem;
+    }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 28px, 710px); padding-top: clamp(70px, 12dvh, 110px); }
+      .portrait-stage { height: min(30dvh, 220px); }
+      .hero-portrait-wrap { width: min(265px, 33dvh, 70vw); transform: translate(-50%, -35%); }
+      .brand { left: 10px; top: 10px; font-size: .65rem; }
+      .card-content { padding: 10px 14px 12px; }
+    }
+    @media (max-height: 600px) and (min-width: 601px) {
+      .shell { padding-top: 12dvh; }
+      .portrait-stage { height: 28dvh; }
+      .hero-portrait-wrap { width: min(180px, 25dvh, 45vw); transform: translate(-50%, -30%); }
+      .card-content { padding: 5px 16px 8px; }
+    }
+  </style>
+  <style>
+    :root {
+      --bg: #0b111b; --card: #132337; --panel: #1b3447; --text: #edf5f7;
+      --muted: #b4c7d0; --line: #365163; --chip: #20394b; --accent: #e8c995;
+      --glow: rgba(78,172,183,.18); --shadow: 0 24px 65px rgba(0,5,16,.48);
+    }
+    :root[data-theme="light"] {
+      --bg: #e7eef2; --card: #f6fafb; --panel: #e3eef1; --text: #192f40;
+      --muted: #4c6575; --line: #bfd1d9; --chip: #e0ecf0; --accent: #735421;
+      --glow: rgba(61,139,155,.15); --shadow: 0 20px 55px rgba(36,68,87,.16);
+    }
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #263c51 0%, transparent 52%),
+                  radial-gradient(ellipse at 90% 95%, #163641 0%, transparent 42%), var(--bg);
+    }
+    :root[data-theme="light"] body {
+      background: radial-gradient(ellipse at 50% 0%, #d5e7ee, transparent 55%), var(--bg);
+    }
+    body::before {
+      background: radial-gradient(ellipse at 25% 25%, rgba(69,135,168,.18), transparent 38%),
+                  radial-gradient(ellipse at 76% 72%, rgba(74,174,165,.12), transparent 38%);
+    }
+    .card {
+      background: linear-gradient(160deg, var(--panel), var(--card) 55%, var(--card));
+      border-color: rgba(160,193,207,.34);
+      box-shadow: var(--shadow), 0 0 34px rgba(71,156,169,.12), inset 0 1px 0 rgba(217,237,241,.18);
+    }
+    .portrait-stage { border-bottom-color: rgba(177,210,216,.22); }
+    .portrait-stage::before {
+      background: radial-gradient(ellipse at 50% 20%, rgba(115,207,198,.56), transparent 49%),
+                  radial-gradient(ellipse at 90% 0%, rgba(192,166,114,.19), transparent 44%),
+                  linear-gradient(140deg, #12243c 0%, #205669 52%, #10273e 100%);
+      box-shadow: inset 0 1px 0 rgba(218,239,235,.34), inset 0 -20px 32px rgba(4,17,32,.22);
+    }
+    .portrait-stage::after { background: rgba(2,14,26,.55); }
+    .hero-portrait-wrap { filter: drop-shadow(0 0 20px rgba(133,220,210,.32)); }
+    .toolbar { background: rgba(13,37,53,.86); }
+    .brand, .toolbar .nav button, .toolbar .theme { color: #e4f3f4; }
+    .card-content h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700; letter-spacing: -.035em; font-size: clamp(2.1rem, 5vw, 3rem);
+    }
+    :root:not([data-theme="light"]) .card-content h1 {
+      background: linear-gradient(#fff9e9, #e0c594);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .role::before { background: #d6b77d; box-shadow: 0 0 9px rgba(214,183,125,.7); }
+    .contact-btn { background: linear-gradient(120deg, #d2ae70, #f5dfae 52%, #c49c5c); color: #272013; }
+    #about, #skills, #contact { border-top-color: #bca376; }
+</style>
+  <style>
+    .brand { white-space: nowrap; }
+    .codex-credit { display: inline-block; margin: 5px 0 0; font-size: .68rem; color: var(--muted); letter-spacing: .05em; }
+    .card-content .skills .chips { display: inline-flex; vertical-align: middle; }
+    .card-content .codex-credit { margin: 4px 0 0 8px; vertical-align: middle; }
+    .card-content .skill:nth-child(1), .project-card:nth-child(1) .tech { color: #e1c58d; background: #473b29; }
+    .card-content .skill:nth-child(2), .project-card:nth-child(2) .tech { color: #a5e1d8; background: #21443f; }
+    .card-content .skill:nth-child(3), .project-card:nth-child(3) .tech { color: #c8c4f6; background: #373451; }
+    :root[data-theme="light"] .card-content .skill:nth-child(1),
+    :root[data-theme="light"] .project-card:nth-child(1) .tech { color: #704d16; background: #f5e7c9; }
+    :root[data-theme="light"] .card-content .skill:nth-child(2),
+    :root[data-theme="light"] .project-card:nth-child(2) .tech { color: #18594f; background: #d7eee8; }
+    :root[data-theme="light"] .card-content .skill:nth-child(3),
+    :root[data-theme="light"] .project-card:nth-child(3) .tech { color: #494080; background: #e5e0f6; }
+    dialog { max-height: 85vh; max-height: 85dvh; overflow-y: auto; }
+    dialog .dialog-head h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; }
+    dialog .detail-card, dialog .skill-detail, .project-card {
+      background: linear-gradient(135deg, var(--panel), var(--card));
+    }
+    #about { border-top-color: #d3b47e; }
+    #skills { border-top-color: #74b9ac; }
+    #projects { width: min(100% - 24px, 620px); border-top: 4px solid #8b9fce; }
+    #contact { border-top-color: #ae94c6; }
+    .project-list { display: grid; gap: 12px; }
+    .project-card { padding: 15px; border: 1px solid var(--line); border-radius: 16px; }
+    .project-card h3 { margin: 0 0 3px; color: var(--text); font-size: 1.16rem; }
+    .project-card p { font-size: .9rem; }
+    .project-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; }
+    .tech { padding: 4px 9px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+    .project-card a { color: var(--accent); font-size: .85rem; font-weight: 700; text-underline-offset: 3px; }
+    .project-card a:hover { text-decoration-thickness: 2px; }
+    @media (max-width: 600px) {
+      .brand span { display: block; }
+      .toolbar .nav button { padding-inline: 6px; font-size: .78rem; }
+      .toolbar .theme { padding: 5px; }
+      dialog { padding: 17px; }
+      .project-card { padding: 12px; }
+    }
+    @media (max-height: 600px) {
+      .codex-credit { margin-top: 2px; }
+    }
+  </style>
+  
+  <style>
+    .card-content {
+      position: relative; isolation: isolate; overflow: hidden;
+      border-radius: 0 0 29px 29px;
+      background: linear-gradient(160deg, var(--panel), var(--card) 65%);
+    }
+    :root[data-theme="light"] .card-content { background: linear-gradient(160deg, #fff, #f7fafc); }
+    #ballpit {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none; opacity: .22; visibility: hidden;
+    }
+    #ballpit.is-ready { visibility: visible; }
+    :root[data-theme="light"] #ballpit { opacity: .17; }
+    @media (max-width: 600px) { .card-content { border-radius: 0 0 21px 21px; } }
+    @media (prefers-reduced-motion: reduce) { #ballpit { display: none; } }
+  </style>
+  <style>
+    .toolbar {
+      display: flex; align-items: center; gap: 5px; padding: 4px;
+      border: 1px solid rgba(210,190,146,.45);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(31,57,74,.96), rgba(10,27,43,.95));
+      box-shadow: 0 8px 22px rgba(2,12,23,.3), inset 0 1px 0 rgba(255,255,255,.14);
+      backdrop-filter: blur(14px);
+    }
+    .toolbar .nav { display: flex; flex-wrap: nowrap; gap: 2px; }
+    .toolbar .nav button {
+      position: relative; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 10px; border: 1px solid transparent; border-radius: 12px;
+      color: #e4eff3; font-size: .82rem; font-weight: 600; white-space: nowrap;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .toolbar .nav svg, .toolbar .theme svg {
+      width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor;
+      stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .toolbar .nav svg { color: #b8cdd5; }
+    .toolbar .nav button:hover, .toolbar .nav button[aria-expanded="true"] {
+      color: #fff4d8; background: rgba(224,192,131,.14); border-color: rgba(224,192,131,.36);
+    }
+    .toolbar .nav button:hover svg, .toolbar .nav button[aria-expanded="true"] svg { color: #f3d59d; }
+    .toolbar .nav button[aria-expanded="true"]::after {
+      content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 2px; border-radius: 2px; background: #e9c683;
+    }
+    .toolbar .theme {
+      display: grid; place-items: center; padding: 8px; margin-left: 3px;
+      border: 1px solid rgba(210,190,146,.4); border-radius: 12px;
+      background: linear-gradient(145deg, #365265, #1a3345); color: #f0d49c;
+    }
+    .toolbar .theme:hover { background: #39566a; }
+    .toolbar .sun-icon, :root[data-theme="light"] .toolbar .moon-icon { display: none; }
+    :root[data-theme="light"] .toolbar .sun-icon { display: block; }
+    .toolbar button:focus-visible { outline: 2px solid #ffe2a5; outline-offset: 2px; }
+    @media (max-width: 600px) {
+      .toolbar { gap: 3px; padding: 3px; border-radius: 15px; }
+      .toolbar .nav button { gap: 4px; padding: 7px 6px; font-size: .75rem; border-radius: 10px; }
+      .toolbar .nav svg, .toolbar .theme svg { width: 14px; height: 14px; }
+      .toolbar .theme { padding: 7px; border-radius: 10px; }
+    }
+    @media (max-width: 370px) {
+      .toolbar .nav button { gap: 3px; padding-inline: 4px; font-size: .7rem; }
+      .toolbar .theme { padding: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .toolbar .nav button { transition: none; } }
+  </style>
+  <style>
+    .hero-portrait-wrap { aspect-ratio: 1; }
+    .hero-portrait-inner { width: 100%; height: 100%; }
+    .hero-portrait-inner img { width: 100%; height: 100%; object-fit: contain; }
+    .portrait-placeholder { display: none; }
+    .portrait-missing #faceFallback, .portrait-missing #faceGl { visibility: hidden; }
+    .portrait-missing .portrait-placeholder {
+      position: absolute; inset: 14%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid rgba(227,201,151,.5); border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #456879, #172c40 70%);
+      color: #f3dfb6; box-shadow: 0 8px 25px rgba(5,18,30,.3);
+    }
+    .portrait-placeholder span { font: 700 clamp(1.4rem, 6vw, 2.6rem) Georgia, serif; letter-spacing: .04em; }
+    .portrait-placeholder small { font-size: .6rem; letter-spacing: .04em; }
+    @media (max-width: 600px) {
+      html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+      body { min-height: 100dvh; }
+      .shell { width: min(100% - 28px, 440px); padding: clamp(64px, 9dvh, 90px) 0 12px; }
+      .portrait-stage { height: clamp(160px, 27dvh, 220px); }
+      .hero-portrait-wrap {
+        width: min(210px, 26dvh, 58vw); top: 0;
+        transform: translate(-50%, -32%);
+      }
+      .toolbar { bottom: 8px; max-width: calc(100% - 12px); }
+      .brand { top: 10px; left: 10px; bottom: auto; }
+      .card-content { padding: 12px 14px 14px; }
+      .card-content h1 {
+        font-size: clamp(1.5rem, 7.2vw, 2rem); line-height: 1.12;
+        white-space: normal; text-wrap: balance; overflow-wrap: normal;
+      }
+      .card-content .bio { font-size: .88rem; line-height: 1.4; margin-top: 7px; }
+      .card-content .skills { margin-top: 9px; padding-top: 8px; }
+      .card-content .skills .chips { gap: 5px; }
+      .card-content .skill { padding: 5px 9px; font-size: .78rem; }
+      .card-content .actions { gap: 6px; margin-top: 9px; }
+      .card-content .contact-btn { padding: 9px 13px; font-size: .82rem; }
+      .card-content .social { width: 36px; height: 36px; }
+      .card-content .actions .resume { padding: 7px 9px; font-size: .73rem; }
+      #ballpit { opacity: .12; }
+      :root[data-theme="light"] #ballpit { opacity: .10; }
+    }
+    @media (max-width: 370px) {
+      .toolbar .nav svg { display: none; }
+      .toolbar .nav button { padding: 7px 8px; font-size: .75rem; }
+      .card-content .actions { gap: 4px; }
+      .card-content .contact-btn { padding: 8px 10px; }
+      .card-content .social { width: 32px; height: 32px; }
+      .card-content .actions .resume { padding-inline: 6px; }
+    }
+    @media (max-width: 600px) and (max-height: 620px) {
+      .shell { padding-top: clamp(45px, 8dvh, 60px); }
+      .portrait-stage { height: max(150px, 27dvh); }
+      .hero-portrait-wrap { width: min(175px, 25dvh, 54vw); }
+      .card-content { padding-top: 8px; padding-bottom: 8px; }
+    }
+  </style>
+  <style>
+    :root {
+      --banner-finish: radial-gradient(ellipse at 50% 20%, rgba(115,207,198,.56), transparent 49%),
+        radial-gradient(ellipse at 90% 0%, rgba(192,166,114,.19), transparent 44%),
+        linear-gradient(140deg, #12243c 0%, #205669 52%, #10273e 100%);
+      --cord-gold: linear-gradient(120deg, #d2ae70, #f5dfae 52%, #c49c5c);
+    }
+    .portrait-stage::before { background: var(--banner-finish); }
+    .cord-control, .curtain-panels { display: none; }
+    .card-content.curtain-active { padding-top: 0; }
+    .curtain-active .cord-control {
+      --cord-length: 25px;
+      display: flex; justify-content: center; align-items: flex-start;
+      position: relative; height: 54px; margin-bottom: 5px; z-index: 3;
+    }
+    .cord-button {
+      --pull: 0px;
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; width: 44px; height: calc(var(--cord-length) + 23px);
+      padding: 0; border: 0; background: transparent;
+      touch-action: none; cursor: grab;
+    }
+    .cord-visual {
+      display: flex; flex-direction: column; align-items: center;
+      position: absolute; top: 0; left: 0; width: 100%;
+      transform-origin: top center; animation: cord-sway 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .cord-button.is-dragging { cursor: grabbing; }
+    .is-dragging .cord-visual { animation: none; }
+    .cord-line {
+      display: block; width: 3px; height: calc(var(--cord-length) + var(--pull));
+      background: var(--cord-gold); border-radius: 0 0 2px 2px;
+      box-shadow: 1px 0 3px rgba(37,24,8,.35);
+      transition: height .55s cubic-bezier(.2,1.45,.3,1);
+    }
+    .is-dragging .cord-line { transition: none; }
+    .cord-knob {
+      width: 23px; height: 23px; border-radius: 50%; flex: none;
+      background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.65), transparent 42%), var(--cord-gold);
+      border: 1px solid #bb995d;
+      box-shadow: 0 3px 7px rgba(17,22,27,.35), inset 0 -2px 3px rgba(111,76,28,.25);
+    }
+    .cord-label {
+      position: absolute; left: calc(50% + 26px); top: 20px;
+      color: var(--muted); font-size: .7rem; font-weight: 600; white-space: nowrap;
+      pointer-events: none; transition: opacity .35s ease;
+    }
+    .cord-control.is-open .cord-label { opacity: 0; }
+    @keyframes cord-sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    .curtain-area { position: relative; isolation: isolate; overflow: hidden; margin: 0 -4px; padding: 4px; }
+    .curtain-content { visibility: visible; transition: visibility 0s; }
+    .curtain-active .curtain-panels { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    .curtain-panel {
+      position: absolute; top: 0; bottom: 0; width: 50%;
+      background: var(--banner-finish); background-size: 200% 100%;
+      transition: transform .9s ease-in-out;
+    }
+    .curtain-panel::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(0,12,26,.12) 0,
+        rgba(255,255,255,.045) 7px, transparent 15px, rgba(0,12,26,.12) 22px);
+    }
+    .curtain-left {
+      left: 0; background-position: left center; transform: translateX(-102%);
+      box-shadow: inset -12px 0 18px rgba(2,14,26,.35);
+    }
+    .curtain-right {
+      right: 0; background-position: right center; transform: translateX(102%);
+      box-shadow: inset 12px 0 18px rgba(2,14,26,.35);
+    }
+    .curtain-area.is-closed .curtain-panel { transform: translateX(0); }
+    .curtain-area.is-closed .curtain-content { visibility: hidden; transition: visibility 0s .9s; }
+    .curtain-area.is-initializing *, .curtain-area.is-initializing *::before { transition: none !important; }
+    @media (max-width: 600px) {
+      .curtain-active .cord-control { --cord-length: 19px; height: 43px; margin-bottom: 3px; }
+      .cord-knob { width: 21px; height: 21px; }
+      .cord-label { top: 14px; font-size: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cord-visual { animation: none; }
+      .cord-line, .cord-label, .curtain-panel, .curtain-content,
+      .curtain-area.is-closed .curtain-content { transition: none; }
+    }
+  </style>
+  <style>
+    .curtain-active .curtain-panels {
+      position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+    }
+    .curtain-defs { position: absolute; width: 0; height: 0; }
+    .curtain-panel {
+      width: 50.1%; background-size: 200% 100%;
+      transition: transform .9s ease-in-out;
+    }
+    .curtain-panel::before { content: none; }
+    .curtain-panel::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+    }
+    .curtain-left::after {
+      background: linear-gradient(to left, rgba(4,18,30,.42), transparent 13px);
+    }
+    .curtain-right::after {
+      background: linear-gradient(to right, rgba(4,18,30,.42), transparent 13px);
+    }
+    .curtain-left {
+      clip-path: url(#curtain-left-edge); background-position: left center;
+      transform: translateX(-110%);
+    }
+    .curtain-right {
+      clip-path: url(#curtain-right-edge); background-position: right center;
+      transform: translateX(110%);
+    }
+    .curtain-closed .curtain-panel { transform: translateX(0); }
+    .curtain-folds { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .curtain-folds { overflow: hidden; }
+    .curtain-area { isolation: auto; }
+    .curtain-active .greeting,
+    .curtain-active h1, .curtain-active .role { position: relative; z-index: 2; }
+    .curtain-closed .greeting,
+    .curtain-closed .look-label, .curtain-closed .cord-label { color: #d7ebef; }
+    .curtain-closed .look-label { border-color: rgba(210,235,238,.4); }
+    .card-content.curtain-closed h1 {
+      color: #f4f4e9 !important; -webkit-text-fill-color: #f4f4e9 !important;
+      background: none !important; text-shadow: 0 2px 12px rgba(4,19,32,.38);
+    }
+    .curtain-closed .role {
+      color: #ffebbd; background: rgba(12,36,53,.58); border-color: rgba(221,203,162,.4);
+    }
+    .curtain-active .cord-control { position: relative; z-index: 3; }
+    @media (prefers-reduced-motion: reduce) { .curtain-panel { transition: none; } }
+  </style>
+  <style>
+    /* Compact the vertical layout on short desktop windows and at browser zoom. */
+    @media (min-width: 601px) and (max-height: 800px) {
+      .shell { padding-top: clamp(78px, 15.5dvh, 115px); padding-bottom: 8px; }
+      .portrait-stage { height: clamp(130px, 22dvh, 175px); }
+      .hero-portrait-wrap {
+        width: min(215px, 30dvh, 32vw);
+        transform: translate(-50%, -52%);
+      }
+      .toolbar { bottom: 5px; padding: 3px; }
+      .toolbar .nav button { padding: 5px 8px; gap: 5px; font-size: .76rem; }
+      .toolbar .nav svg, .toolbar .theme svg { width: 15px; height: 15px; }
+      .toolbar .theme { padding: 6px; }
+      .curtain-active .cord-control { --cord-length: 15px; height: 34px; margin-bottom: 2px; }
+      .cord-knob { width: 19px; height: 19px; }
+      .cord-label { top: 10px; font-size: .65rem; }
+      .card-content.curtain-active { padding-bottom: 12px; }
+      .card-content .greeting { margin: 0; font-size: .65rem; }
+      .card-content .look-label { padding: 2px 8px; margin: 0; font-size: .6rem; }
+      .card-content h1 { font-size: clamp(1.85rem, 4vw, 2.35rem); line-height: 1.06; margin-bottom: 4px; }
+      .card-content .role { padding: 3px 12px; font-size: .8rem; }
+      .card-content .bio { margin-top: 5px; font-size: .86rem; line-height: 1.3; }
+      .card-content .skills { margin-top: 7px; padding-top: 6px; }
+      .card-content .skills h2 { margin-bottom: 4px; font-size: .7rem; }
+      .card-content .skill { padding: 4px 10px; font-size: .78rem; }
+      .card-content .actions { margin-top: 6px; gap: 7px; }
+      .card-content .contact-btn { padding: 8px 16px; font-size: .82rem; }
+      .card-content .social { width: 34px; height: 34px; }
+      .card-content .actions .resume { padding: 6px 10px; font-size: .75rem; }
+    }
+    @media (min-width: 601px) and (max-height: 520px) {
+      html, body { height: auto; overflow-y: auto; }
+      body { min-height: 100dvh; }
+    }
+  </style>
+  <style>
+    .shell { width: min(100% - 32px, 660px); padding-top: clamp(95px, 22dvh, 200px); }
+    .portrait-stage { height: min(28dvh, 250px); }
+    .hero-portrait-wrap {
+      width: min(380px, 42dvh, 55vw);
+      transform: translate(-50%, -52%);
+    }
+    #projects { width: min(100% - 28px, 480px); max-height: min(85dvh, 460px); padding: 18px; }
+    #projects .project-list { gap: 8px; }
+    #projects .project-card { padding: 11px 13px; border-radius: 13px; }
+    #projects .project-card h3 { font-size: 1rem; margin-bottom: 2px; }
+    #projects .project-card p { font-size: .82rem; line-height: 1.35; }
+    #projects .project-chips { margin: 6px 0; gap: 4px; }
+    #projects .tech { padding: 3px 7px; font-size: .68rem; }
+    #projects .project-card a { font-size: .78rem; }
+    @media (min-width: 601px) and (max-height: 800px) {
+      .shell { padding-top: clamp(85px, 18.5dvh, 140px); }
+      .portrait-stage { height: clamp(140px, 25dvh, 195px); }
+      .hero-portrait-wrap { width: min(250px, 35dvh, 38vw); }
+    }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 32px, 420px); padding-top: clamp(70px, 11.5dvh, 95px); }
+      .portrait-stage { height: min(29dvh, 240px); }
+      .hero-portrait-wrap { width: min(240px, 29dvh, 64vw); transform: translate(-50%, -38%); }
+      #projects { padding: 14px; }
+    }
+    @media (max-width: 600px) and (max-height: 700px) {
+      .shell { padding-top: clamp(50px, 10dvh, 70px); }
+      .portrait-stage { height: max(150px, 27.5dvh); }
+      .hero-portrait-wrap { width: min(220px, 28dvh, 60vw); }
+    }
+    @media (max-width: 370px) and (max-height: 620px) {
+      .shell { padding-top: 65px; }
+      .card-content { padding-inline: 10px; }
+      .card-content .actions .resume { padding-inline: 5px; }
+    }
+    @media (min-width: 601px) and (max-height: 520px) {
+      .hero-portrait-wrap { width: min(165px, 30dvh, 34vw); }
+    }
+  </style>
+  <style>
+    @media (max-width: 600px) {
+      .shell { padding-top: clamp(70px, 13.5dvh, 105px); padding-bottom: 8px; }
+      .portrait-stage { height: min(26dvh, 215px); }
+      .hero-portrait-wrap { transform: translate(-50%, -47%); }
+      .curtain-active .cord-control { --cord-length: 12px; height: 30px; margin-bottom: 2px; }
+      .cord-knob { width: 18px; height: 18px; }
+      .cord-label { top: 7px; }
+      .card-content.curtain-active { padding-bottom: 9px; }
+      .card-content .greeting { display: inline-block; vertical-align: middle; }
+      .card-content .greeting { margin: 0; font-size: .62rem; }
+      .card-content .look-label { padding: 2px 6px; margin: 0; font-size: .58rem; }
+      .card-content h1 { margin-bottom: 4px; line-height: 1.08; }
+      .card-content .role { padding: 3px 11px; font-size: .82rem; }
+      .card-content .bio { margin-top: 5px; line-height: 1.3; font-size: .84rem; }
+      .card-content .skills { margin-top: 7px; padding-top: 6px; }
+      .card-content .skills h2 { margin-bottom: 4px; }
+      .card-content .actions { margin-top: 6px; }
+    }
+    @media (max-width: 370px) and (max-height: 620px) {
+      .shell { padding-top: 80px; }
+      .portrait-stage { height: 135px; }
+      .hero-portrait-wrap { transform: translate(-50%, -50%); }
+    }
+  </style>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0s !important; animation-iteration-count: 1 !important;
+        transition-duration: 0s !important; scroll-behavior: auto !important;
+      }
+      .card { transform: none !important; }
+    }
+  </style>
+  <style>
+    .card.is-interacting { transform: none; transition: none; }
+  </style>
+  <style>
+    .card-content {
+      --text: #e7f1f5; --muted: #b4c9d4; --line: #345165;
+      --accent: #e8c995; --chip: #20394b;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% 0%, rgba(67,125,142,.22), transparent 55%),
+                  linear-gradient(155deg, #192e42, #102032 72%, #14283a);
+    }
+    :root[data-theme="light"] .card-content {
+      --text: #20384b; --muted: #496476; --line: #c8d9e2;
+      --accent: #765821; --chip: #e1edf2;
+      background: radial-gradient(ellipse at 50% 0%, #e1edf3, transparent 58%),
+                  linear-gradient(155deg, #f9fbfc, #edf3f6);
+    }
+    .card-content .cord-control { margin-bottom: 8px; }
+    .card-content .curtain-area { margin-top: 8px; }
+    .card-content .bio { line-height: 1.5; margin-top: 9px; }
+    .card-content .skills { margin-top: 13px; padding-top: 11px; }
+    .card-content .skills h2 { margin-bottom: 7px; color: var(--text); }
+    .card-content .actions { margin-top: 12px; gap: 9px; }
+    .card-content .social {
+      background: #223c50; border-color: #3a586a; color: #d6e8ef;
+    }
+    :root[data-theme="light"] .card-content .social {
+      background: #e0edf2; border-color: #bed3dd; color: #23485c;
+    }
+    .card-content .actions .resume { border-color: var(--line); }
+    .card-content .skill:nth-child(3) { color: #bad4ee; background: #293f59; }
+    :root[data-theme="light"] .card-content .skill:nth-child(3) {
+      color: #345678; background: #dce8f5;
+    }
+    #ballpit { opacity: .13; }
+    :root[data-theme="light"] #ballpit { opacity: .10; }
+    .banner-intro {
+      position: absolute; z-index: 20; top: 18px; left: 22px;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      width: max-content; text-align: center;
+      color: #e4f3f4;
+    }
+    .banner-intro .brand { position: static; font-size: .75rem; }
+    .banner-look {
+      display: inline-block; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid rgba(218,235,238,.38); color: #f0d5a2;
+      font-size: .66rem; font-weight: 700; letter-spacing: .1em; white-space: nowrap;
+    }
+    @media (min-width: 601px) and (max-height: 800px) {
+      .card-content .cord-control { margin-bottom: 3px; }
+      .card-content .curtain-area { margin-top: 5px; }
+      .card-content .bio { line-height: 1.35; margin-top: 6px; }
+      .card-content .skills { margin-top: 9px; padding-top: 7px; }
+      .card-content .actions { margin-top: 8px; gap: 7px; }
+    }
+    @media (max-width: 600px) {
+      .banner-intro { top: 10px; left: 10px; gap: 4px; }
+      .banner-intro .brand { display: none; }
+      .banner-look { padding: 3px 5px; font-size: .53rem; letter-spacing: .04em; }
+      .card-content .cord-control { margin-bottom: 4px; }
+      .card-content .curtain-area { margin-top: 6px; }
+      .card-content .bio { line-height: 1.42; margin-top: 7px; }
+      .card-content .skills { margin-top: 9px; padding-top: 8px; }
+      .card-content .skills h2 { margin-bottom: 5px; }
+      .card-content .actions { margin-top: 8px; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <article class="card" aria-labelledby="name">
+      <div class="portrait-stage" aria-label="Interactive living portrait">
+        <svg class="wave-banner" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="wave-pattern" width="160" height="260" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M0 25 C40 -5 40 -5 80 25 S120 55 160 25"/>
+                <path d="M0 52 C40 22 40 22 80 52 S120 82 160 52"/>
+                <path d="M0 79 C40 49 40 49 80 79 S120 109 160 79"/>
+                <path d="M0 106 C40 76 40 76 80 106 S120 136 160 106"/>
+                <path d="M0 133 C40 103 40 103 80 133 S120 163 160 133"/>
+                <path d="M0 160 C40 130 40 130 80 160 S120 190 160 160"/>
+                <path d="M0 187 C40 157 40 157 80 187 S120 217 160 187"/>
+                <path d="M0 214 C40 184 40 184 80 214 S120 244 160 214"/>
+                <path d="M0 241 C40 211 40 211 80 241 S120 271 160 241"/>
+              </g>
+            </pattern>
+          </defs>
+          <g class="wave-drift"><rect x="-160" width="1120" height="260" fill="url(#wave-pattern)"/></g>
+        </svg>
+    <div class="banner-intro">
+      <span class="brand">PROFILE <span>CARD</span></span>
+      <span class="banner-look">HAVE A LOOK ↓</span>
+    </div>
+    <div class="toolbar">
+      <nav class="nav" aria-label="Profile navigation">
+        <button type="button" data-dialog="about" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span>About</span>
+        </button>
+        <button type="button" data-dialog="skills" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><span>Skills</span>
+        </button>
+        <button type="button" data-dialog="projects" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Projects</span>
+        </button>
+        <button type="button" data-dialog="contact" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span>
+        </button>
+      </nav>
+      <button class="theme" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="true">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+        <span id="theme-label">Light mode</span>
+      </button>
+    </div>
+<div class="hero-portrait-wrap" id="magnetWrap">
+        <div class="hero-portrait-inner fade-in" id="magnetInner" style="--fade-y: 30px;" data-delay="600">
+          <img id="faceFallback" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261031_040619_2f6f349e-a4a7-40db-8e9b-03b6acd8b99a.png&w=1024&q=92" alt="Portrait" onerror="this.closest('.hero-portrait-wrap').classList.add('portrait-missing')" />
+          <div class="portrait-placeholder" aria-hidden="true"><span>DSJR</span><small>Portrait unavailable</small></div>
+          <canvas id="faceGl" aria-hidden="true"></canvas>
+          <div id="faceProps" aria-hidden="true">
+            <svg id="faceFly" viewBox="0 0 32 32"><path class="wing" d="M15 15C12 9.500 4.500 8.500 2 13c2.500 4.500 10 4.500 13 2z"/><path class="wing r" d="M17 15c3-5.500 10.500-6.500 13-2-2.500 4.500-10 4.500-13 2z"/><ellipse cx="16" cy="19.500" rx="4" ry="6.500"/><circle cx="16" cy="11.500" r="3.300"/></svg>
+            <svg id="faceHand" viewBox="0 0 32 32"><path class="open" d="M10.500 16.500V8.200a1.800 1.800 0 0 1 3.600 0V14v-8a1.800 1.800 0 0 1 3.600 0V14 7a1.800 1.800 0 0 1 3.600 0v8-5a1.800 1.800 0 0 1 3.600 0v10.500c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-3.500-5.600c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.600 1z"/><path class="grab" d="M10.500 17v-3.300a1.800 1.800 0 0 1 3.600 0V14v-1.800a1.800 1.800 0 0 1 3.600 0V14v-1.300a1.800 1.800 0 0 1 3.600 0V14v-.3a1.800 1.800 0 0 1 3.600 0v6.800c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-2.300-3.700c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.700 1z"/></svg>
+          </div>
+        </div>
+      </div>
+            </div>
+      <div class="card-content">
+        <canvas id="ballpit" aria-hidden="true"></canvas>
+        <div class="curtain-panels" aria-hidden="true">
+          <svg class="curtain-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <clipPath id="curtain-left-edge" clipPathUnits="objectBoundingBox">
+                <path d="M0 0H1V1H0Z"/>
+              </clipPath>
+              <clipPath id="curtain-right-edge" clipPathUnits="objectBoundingBox">
+                <path d="M0 0H1V1H0Z"/>
+              </clipPath>
+              <linearGradient id="panel-base" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#11283d"/>
+                <stop offset=".48" stop-color="#225368"/>
+                <stop offset="1" stop-color="#10273b"/>
+              </linearGradient>
+              <linearGradient id="panel-facet" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#68a5ac" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#172d49" stop-opacity=".05"/>
+              </linearGradient>
+              <symbol id="deco-panel" viewBox="0 0 200 300" preserveAspectRatio="none">
+                <path fill="url(#panel-base)" d="M0 0H200V300H0Z"/>
+                <path fill="url(#panel-facet)" d="M0 0H78L200 180V300H160Z"/>
+                <path fill="#0b2237" fill-opacity=".24" d="M0 105L130 300H0Z"/>
+                <g fill="none" stroke="#d6bf92" stroke-opacity=".5" stroke-width=".9">
+                  <path d="M-15 42L145 282H215"/>
+                  <path d="M-15 54L138 291H215"/>
+                  <path d="M-15 66L131 300"/>
+                  <path d="M58 -12L199 201"/>
+                  <path d="M66 -12L207 201"/>
+                </g>
+                <g fill="none" stroke="#9bc5ca" stroke-opacity=".22" stroke-width="1">
+                  <path d="M-20 114L104 300"/>
+                  <path d="M-20 130L92 300"/>
+                  <path d="M-20 146L80 300"/>
+                </g>
+                <path d="M1 1H199V299H1Z" fill="none" stroke="#b3d3d5" stroke-opacity=".2" stroke-width="1"/>
+              </symbol>
+            </defs>
+          </svg>
+          <span class="curtain-panel curtain-left">
+            <svg class="curtain-folds" viewBox="0 0 200 300" preserveAspectRatio="none">
+              <use href="#deco-panel" width="200" height="300"/>
+            </svg>
+          </span>
+          <span class="curtain-panel curtain-right">
+            <svg class="curtain-folds" viewBox="0 0 200 300" preserveAspectRatio="none">
+              <use href="#deco-panel" width="200" height="300" transform="translate(200 0) scale(-1 1)"/>
+            </svg>
+          </span>
+        </div>
+        <div class="cord-control">
+          <button class="cord-button" type="button" aria-controls="lower-content" aria-expanded="true" aria-label="Close curtain">
+            <span class="cord-visual" aria-hidden="true"><span class="cord-line"></span><span class="cord-knob"></span></span>
+          </button>
+          <span class="cord-label" aria-hidden="true">Pull to open</span>
+        </div>
+        <p class="greeting">HEYLO! I'm</p>
+        <h1 id="name">Dharshana Shree JR</h1>
+        <span class="role"><span id="role-text">Full Stack Engineer</span></span>
+        <div class="curtain-area">
+          <div class="curtain-content" id="lower-content">
+        <p class="bio">Full stack engineer building web and software applications end to end, from clean interfaces to reliable back ends and databases.</p>
+        <section class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Core skills</h2>
+          <div class="chips"><span class="skill">Java Spring Boot</span><span class="skill">MERN</span><span class="skill">MySQL</span></div>
+          <footer class="codex-credit">Built with Codex</footer>
+        </section>
+        <div class="actions">
+          <button class="contact-btn" type="button" data-dialog="contact">Contact Me</button>
+          <a class="social" href="https://github.com/dharshanashree" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.06c-3.1.68-3.75-1.32-3.75-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.44-2.21 1.15-2.99-.11-.28-.5-1.42.11-2.95 0 0 .94-.3 3.06 1.14a10.7 10.7 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.53.22 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.22-5.1 5.5.4.35.75 1.02.75 2.06V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          </a>
+          <a class="social" href="https://www.linkedin.com/in/dharshanashreejr/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 8.5h3.1V19H5.2V8.5Zm1.55-5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6Zm3.7 5h3v1.43h.05a3.3 3.3 0 0 1 3-1.68c3.2 0 3.8 2.1 3.8 4.82V19h-3.1v-5.25c0-1.25-.03-2.86-1.75-2.86-1.75 0-2.02 1.37-2.02 2.77V19h-3.1V8.5Z"/></svg>
+          </a>
+          <a class="resume" href="resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+        </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <dialog id="about" aria-labelledby="about-title">
+    <p class="dialog-kicker">01 · My profile</p>
+    <div class="dialog-head"><h2 id="about-title">About</h2><button class="close" type="button" aria-label="Close dialog">×</button></div>
+    <p>I'm Dharshana Shree JR. Full stack engineer building web and software applications end to end, from clean interfaces to reliable back ends and databases.</p>
+    <div class="detail-card"><strong>How I approach development</strong><p>I enjoy connecting thoughtful interfaces, dependable back-end services and well-structured databases to create useful digital experiences.</p></div>
+  </dialog>
+  <dialog id="skills" aria-labelledby="skills-title-dialog">
+    <p class="dialog-kicker">02 · My toolkit</p>
+    <div class="dialog-head"><h2 id="skills-title-dialog">Skills</h2><button class="close" type="button" aria-label="Close dialog">×</button></div>
+    <div class="skill-list">
+      <div class="skill-detail"><span class="skill-mark" aria-hidden="true">JB</span><div><strong>Java Spring Boot</strong><span>Java back-end development</span></div></div>
+      <div class="skill-detail"><span class="skill-mark" aria-hidden="true">M</span><div><strong>MERN</strong><span>MongoDB, Express, React and Node.js</span></div></div>
+      <div class="skill-detail"><span class="skill-mark" aria-hidden="true">SQL</span><div><strong>MySQL</strong><span>Relational database management</span></div></div>
+    </div>
+  </dialog>
+  <dialog id="projects" aria-labelledby="projects-title">
+    <p class="dialog-kicker">03 · Selected work</p>
+    <div class="dialog-head"><h2 id="projects-title">Projects</h2><button class="close" type="button" aria-label="Close dialog">×</button></div>
+    <div class="project-list">
+      <article class="project-card">
+        <h3>PlaceAI</h3>
+        <p>AI-powered campus placement platform.</p>
+        <div class="project-chips"><span class="tech">AI</span><span class="tech">Web App</span><span class="tech">Placement</span></div>
+        <a href="https://github.com/dharshanashree" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </article>
+      <article class="project-card">
+        <h3>GitVision</h3>
+        <p>GitHub profile and repository analytics website.</p>
+        <div class="project-chips"><span class="tech">GitHub API</span><span class="tech">Analytics</span><span class="tech">Visualization</span></div>
+        <a href="https://github.com/dharshanashree/gitvision-website" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </article>
+      <article class="project-card">
+        <h3>LuxeBook</h3>
+        <p>MERN stack hotel management and booking website.</p>
+        <div class="project-chips"><span class="tech">MongoDB</span><span class="tech">Express</span><span class="tech">React</span><span class="tech">Node.js</span></div>
+        <a href="https://github.com/dharshanashree/Luxebookwebsite" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </article>
+    </div>
+  </dialog>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <p class="dialog-kicker">04 · Get in touch</p>
+    <div class="dialog-head"><h2 id="contact-title">Contact</h2><button class="close" type="button" aria-label="Close dialog">×</button></div>
+    <div class="detail-card">
+    <strong>Send me an email</strong>
+    <a class="email" href="mailto:dharshanashreejr@gmail.com">dharshanashreejr@gmail.com</a>
+    <div><button class="copy-email" id="copy-email" type="button">Copy Email</button></div>
+    </div>
+    <div class="toast" id="copy-toast" role="status" aria-live="polite"></div>
+    <div class="dialog-links">
+      <a href="https://github.com/dharshanashree" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/dharshanashreejr/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('theme-toggle');
+      function syncTheme() {
+        const dark = root.dataset.theme === 'dark';
+        button.setAttribute('aria-pressed', String(dark));
+        document.getElementById('theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+      }
+      button.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('profile-theme', root.dataset.theme); } catch {}
+        syncTheme();
+      });
+      syncTheme();
+      const card = document.querySelector('.card');
+      const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+      let tiltFrame = 0;
+      function resetTilt() {
+        cancelAnimationFrame(tiltFrame);
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+      }
+      card.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse' || !canTilt.matches) return;
+        if (event.target.closest('button, a, .cord-control, .portrait-stage')) {
+          resetTilt();
+          card.classList.add('is-interacting');
+          return;
+        }
+        card.classList.remove('is-interacting');
+        const bounds = card.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+        const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+        const scale = Math.max(1, Math.hypot(x, y));
+        cancelAnimationFrame(tiltFrame);
+        tiltFrame = requestAnimationFrame(() => {
+          card.classList.add('is-tilting');
+          card.style.setProperty('--tilt-x', (-y * 6 / scale) + 'deg');
+          card.style.setProperty('--tilt-y', (x * 6 / scale) + 'deg');
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-interacting');
+        resetTilt();
+      });
+      canTilt.addEventListener('change', resetTilt);
+      const toast = document.getElementById('copy-toast');
+      let toastTimer;
+      document.getElementById('copy-email').addEventListener('click', async () => {
+        const email = 'dharshanashreejr@gmail.com';
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          const field = document.createElement('textarea');
+          field.value = email;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.getElementById('contact').appendChild(field);
+          field.select();
+          try { copied = document.execCommand('copy'); } catch {}
+          field.remove();
+          document.getElementById('copy-email').focus();
+        }
+        toast.textContent = copied ? 'Copied!' : 'Unable to copy. Please select the email.';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.textContent = ''; }, 2200);
+      });
+      document.querySelectorAll('[data-dialog]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          document.getElementById(trigger.dataset.dialog).showModal();
+          document.querySelectorAll('.nav [data-dialog]').forEach(item => {
+            item.setAttribute('aria-expanded', String(item.dataset.dialog === trigger.dataset.dialog));
+          });
+        });
+      });
+      document.querySelectorAll('dialog').forEach(dialog => {
+        const resetNav = () => {
+          document.querySelectorAll('.nav [data-dialog]').forEach(item => item.setAttribute('aria-expanded', 'false'));
+        };
+        dialog.addEventListener('cancel', resetNav);
+        dialog.addEventListener('close', resetNav);
+        dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+          if (event.target !== dialog) return;
+          const r = dialog.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+        });
+      });
+    })();
+  </script>
+<script>
+  // ===== LIVING PORTRAIT =====
+  // A photo-like head on a soft sheet. Every expression, gaze and blink is a separately generated
+  // picture of the same face; the code only decides which one to show and makes the skin move.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const P = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_';
+    const SHEETW = innerWidth < 760 ? 640 : 1024;
+    const url = id => P + id + '.png&w=' + SHEETW + '&q=90';
+    const IDS = {"left":"20261031_041539_0c28e75d-625c-458f-8856-6b453a928025","closed":"20261031_041538_8fc82176-77a6-4184-8f32-945745b2f221","shock":"20261031_041539_ee462c23-6248-4ef8-83d4-807441048b67","tongue":"20261031_041539_75259b31-bca1-4dcd-adb9-31a25fa07a11","right":"20261031_041648_92b934ff-4d25-4e28-972f-cef1e88f054f","downleft":"20261031_041648_94ec5df2-86e4-481d-a104-6604cd3ee36b","upright":"20261031_041648_8de72dda-4c29-4d52-a259-acb682b21567","up":"20261031_041648_736f4839-4571-4677-898f-c5f64bfeb525","downright":"20261031_041649_eed87373-0d0c-4401-ab76-ad8da40421d3","down":"20261031_041649_143660e6-f71a-4874-b97f-fb8890d5b1a1","half":"20261031_041704_053e92a5-721a-4f93-86d8-631c1b8ea31a","cross":"20261031_041705_dc163465-5cfa-40c1-8c43-76c5deb789a0","angry":"20261031_041706_bc89f0b6-438d-46fc-86bd-d3ae08b1a561","scrunch":"20261031_041706_87b48b08-cc37-4278-96c2-8ac49d48a165","winkr":"20261031_041705_f622e78c-2c3d-4635-b4ac-bab0e5b2862a","winkl":"20261031_041705_df901488-4988-4b29-9517-44d417ead6f2","raised":"20261031_041705_53d6bed3-91ae-47f4-a306-6615fc30c3a7","puff":"20261031_041721_69a2bd4b-a663-4638-9fe1-952d640726e5","laugh":"20261031_041722_402f7a03-a57c-418c-a513-65d5ee89aecf","yawn":"20261031_041726_3ccd0f66-112a-408b-870d-84a73b907211","grin":"20261031_041722_14bedc29-1d7e-407f-800c-f8a584be9743","kiss":"20261031_041722_c9dfa379-7ad7-469a-a7a1-2207ea3b2132","cry":"20261031_041725_ab6d29ed-9c51-4d18-9a19-15161a42b914","smug":"20261031_041726_941343db-f191-42e2-a20d-76471622963b","scared":"20261031_041742_76d19aad-5f53-4657-bda1-ed0ba07d0919","fish":"20261031_041738_1b8b311f-0b40-4014-9301-f855cadf7775","blue":"20261031_041743_0d2ae3ce-1ef4-4e25-bde2-f850d836a452","dizzy":"20261031_041739_d2d94cc6-c8a8-4948-b160-433b4ee8d335","blonde":"20261031_041745_54be8d58-68ad-4cdc-b894-57f3820521fc","pink":"20261031_041742_b07d9eeb-d0c2-4684-bd82-dd0a34faae70","wind":"20261031_041748_a042c812-0a19-4c44-8e26-19ebba49d827","sse":"20261031_041847_06cd56a3-85a3-428f-9761-40f0455fea28","nnw":"20261031_041848_c954304f-6a0f-40e7-90a7-61e760ec3217","ese":"20261031_041848_cf01800b-186c-4534-b3fa-839000a9ab40","ene":"20261031_041848_5baf5c75-5af4-43cc-9e36-6d5bb7268cc9","wnw":"20261031_041848_9b609e34-57f0-47f0-a733-270f3d487766","ssw":"20261031_041848_08ae5fa2-0ba2-43b3-948c-dcde293d6957","wsw":"20261031_041849_84482741-9730-4a28-be2f-e85c04206a2d","ouch":"20261031_041903_1df48a13-6d25-42e4-9666-f762bc338f2a","deadpan":"20261031_041904_18bc71c8-d88a-4c12-9e43-82b8ac222b00","yawn1":"20261031_041904_3b68d48d-633a-4761-9af7-e574da308039","yawn2":"20261031_041904_7027967a-59be-4eec-b6e1-6ec2255df748","whistle1":"20261031_041905_03626778-4a7a-4bd8-9136-658e44c36fe3","nne":"20261031_041903_73a000c6-37b6-48a1-a60a-628954160c41","yawn4":"20261031_041905_66ce2f38-8e7d-4ade-b678-9020af378b08","sneeze1":"20261031_041920_d4fee90e-7fb7-43ff-b378-bc549653f68d","gum1":"20261031_041921_3c249ba4-f88e-49f5-b985-c7380ec5c91a","gum2":"20261031_041922_8d65cee5-5d05-4c89-a3c9-8a397c060e04","whistle2":"20261031_041920_ba051a0a-45bb-4004-b0e6-73d2cd519d71","sneeze2":"20261031_041920_f30e74cb-21f3-4f11-8b9d-e4a1f469307e","gum3":"20261031_041923_a427c4d9-f78a-41e5-acd6-91adc3c79025","gumpop":"20261031_041926_358ed853-58d5-45c0-bcb6-f052169c6f2d","hearts":"20261031_041938_b3929b4d-e3d9-4e5d-8cd0-7ec8ef5248ba","stars":"20261031_041940_4128a9d8-9ce2-4b51-a8b7-84cdcb0b4f12","snore":"20261031_041936_e5a6759e-7dd8-4425-a913-98ac6633603f","shy":"20261031_041937_7f0eff0c-37ce-4d0c-9f5d-547d75e45e93","sick":"20261031_041941_59aa6c28-2fc5-40d7-bb9a-699fd8539d59","rest":"20261031_040619_2f6f349e-a4a7-40db-8e9b-03b6acd8b99a"};
+
+    // sixteen gaze directions plus half and closed lids: each is a whole picture of her, swapped like any other face
+    const RING = ['e', 'ene', 'ne', 'nne', 'n', 'nnw', 'nw', 'wnw', 'w', 'wsw', 'sw', 'ssw', 's', 'sse', 'se', 'ese'];
+    const EYEFILE = {e: 'right', ene: 'ene', ne: 'upright', nne: 'nne', n: 'up', nnw: 'nnw', nw: 'wnw', wnw: 'wnw', w: 'left', wsw: 'wsw', sw: 'downleft', ssw: 'ssw', s: 'down', sse: 'sse', se: 'downright', ese: 'ese', half: 'half', closed: 'closed'};
+    const HAIRS = ['pink', 'blue', 'blonde'];
+
+    const OVER = 1.7, N = 72, M = N + 1, SPAN = OVER / N, ORIGIN = .5 - OVER / 2;
+    const WOBBLE = 2.3 * 2 * Math.PI, REACH = .085 / SPAN, C = REACH * WOBBLE, GAMMA = 2 * .14 * WOBBLE, NU = .2 * C;
+
+    const wrap = document.getElementById('magnetWrap'), canvas = document.getElementById('faceGl'), layer = document.getElementById('faceProps');
+    const fly = document.getElementById('faceFly'), hand = document.getElementById('faceHand');
+    const gl = canvas.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: true});
+    if (!gl) return;
+    window.__faceEngine = true;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const VS = `attribute vec2 a, d; attribute float s; varying vec2 vUv; varying float vS;
+      uniform vec2 lean; uniform float overS;
+      void main(){ vUv = a; vS = s; vec2 p = a + d + lean; gl_Position = vec4(vec2(p.x-.5, .5-p.y)*2./overS, 0., 1.); }`;
+    const FS = `precision highp float; varying vec2 vUv; varying float vS;
+      uniform sampler2D faceA, faceB;
+      uniform float fade;
+      void main(){
+        if(vUv.x<0.||vUv.y<0.||vUv.x>1.||vUv.y>1.){ gl_FragColor = vec4(0.); return; }
+        vec4 c = mix(texture2D(faceA,vUv), texture2D(faceB,vUv), fade);
+        if(c.a<.004){ gl_FragColor = vec4(0.); return; }
+        gl_FragColor = vec4(c.rgb*vS, c.a);
+      }`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const U = {over_: gl.getUniformLocation(pr, 'overS')};
+    for (const n of ['lean', 'faceA', 'faceB', 'fade']) U[n] = gl.getUniformLocation(pr, n);
+    gl.uniform1f(U.over_, OVER);
+    gl.uniform1i(U.faceA, 0); gl.uniform1i(U.faceB, 1); 
+
+    // ---- the sheet: a damped wave equation on the displacement of each node ----
+    const count = M * M, ux = new Float32Array(count), uy = new Float32Array(count), vx = new Float32Array(count), vy = new Float32Array(count);
+    const rest = new Float32Array(count * 2), dyn = new Float32Array(count * 3);
+    const sx = new Float32Array(count), sy = new Float32Array(count);
+    for (let j = 0, k = 0; j < M; j++) for (let i = 0; i < M; i++) { rest[k++] = ORIGIN + i * SPAN; rest[k++] = ORIGIN + j * SPAN; }
+    const idx = new Uint16Array(N * N * 6);
+    for (let j = 0, k = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * M + i, b = a + 1, c = a + M, d = c + 1; idx[k++] = a; idx[k++] = c; idx[k++] = b; idx[k++] = b; idx[k++] = c; idx[k++] = d; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, rest, gl.STATIC_DRAW);
+    const aa = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(aa); gl.vertexAttribPointer(aa, 2, gl.FLOAT, false, 0, 0);
+    const dynBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
+    const ad = gl.getAttribLocation(pr, 'd'), as = gl.getAttribLocation(pr, 's');
+    gl.enableVertexAttribArray(ad); gl.vertexAttribPointer(ad, 2, gl.FLOAT, false, 12, 0);
+    gl.enableVertexAttribArray(as); gl.vertexAttribPointer(as, 1, gl.FLOAT, false, 12, 8);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+
+    // a handful of skin: nodes near the point follow the hand, fully at the centre
+    let brush = null;
+    function takeHold(u, v, radius = .22) {
+      const list = [];
+      for (let k = 0; k < count; k++) {
+        const dx = rest[k * 2] + ux[k] - u, dy = rest[k * 2 + 1] + uy[k] - v, w = Math.exp(-(dx * dx + dy * dy) / (radius * radius));
+        if (w > .02) list.push([k, w, ux[k], uy[k]]);
+      }
+      brush = {u, v, list, px: 0, py: 0};
+    }
+    // The sheet must never fold over itself: overlapping triangles draw as a comb of cuts.
+    // Every frame, whatever the physics did, each row and column is forced back into order
+    // with a minimum gap between neighbours, so the picture can squash but never cross.
+    const GAP = SPAN * .34, lineA = new Float32Array(M), lineB = new Float32Array(M), lineP = new Float32Array(M);
+    function order(start, stride, field, base) {
+      for (let i = 0; i < M; i++) { const k = start + i * stride; lineP[i] = base[k] + field[k]; }
+      lineA[0] = lineP[0]; for (let i = 1; i < M; i++) lineA[i] = Math.max(lineP[i], lineA[i - 1] + GAP);
+      lineB[N] = lineP[N]; for (let i = N - 1; i >= 0; i--) lineB[i] = Math.min(lineP[i], lineB[i + 1] - GAP);
+      for (let i = 0; i < M; i++) { const k = start + i * stride; field[k] = (lineA[i] + lineB[i]) / 2 - base[k]; }
+    }
+    const restX = new Float32Array(count), restY = new Float32Array(count);
+    for (let k = 0; k < count; k++) { restX[k] = rest[k * 2]; restY[k] = rest[k * 2 + 1]; }
+    function untangle() {
+      for (let pass = 0; pass < 2; pass++) {
+        for (let j = 0; j < M; j++) order(j * M, 1, sx, restX);
+        for (let i = 0; i < M; i++) order(i, M, sy, restY);
+      }
+    }
+
+    const H = 1 / 240; let simLeft = 0;
+    function step(dt) {
+      const c2 = C * C, wo2 = WOBBLE * WOBBLE;
+      for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) {
+        const k = j * M + i, l = k - 1, r = k + 1, t = k - M, b = k + M;
+        const lx = ux[l] + ux[r] + ux[t] + ux[b] - 4 * ux[k], ly = uy[l] + uy[r] + uy[t] + uy[b] - 4 * uy[k];
+        const lvx = vx[l] + vx[r] + vx[t] + vx[b] - 4 * vx[k], lvy = vy[l] + vy[r] + vy[t] + vy[b] - 4 * vy[k];
+        vx[k] += (c2 * lx - wo2 * ux[k] - GAMMA * vx[k] + NU * lvx) * dt;
+        vy[k] += (c2 * ly - wo2 * uy[k] - GAMMA * vy[k] + NU * lvy) * dt;
+      }
+      if (brush) for (const [k, w, u0, v0] of brush.list) {
+        const K = 3000 * w, D = 90 * w;
+        vx[k] += ((u0 + brush.px * w - ux[k]) * K - vx[k] * D) * dt;
+        vy[k] += ((v0 + brush.py * w - uy[k]) * K - vy[k] * D) * dt;
+      }
+      for (let k = 0; k < count; k++) { ux[k] += vx[k] * dt; uy[k] += vy[k] * dt; }
+    }
+    // a shove from nowhere: sneezes, jolts, a fly landing
+    function poke(u, v, dx, dy, radius = .09) {
+      for (let k = 0; k < count; k++) {
+        const ax = rest[k * 2] - u, ay = rest[k * 2 + 1] - v, w = Math.exp(-(ax * ax + ay * ay) / (radius * radius));
+        vx[k] += dx * w; vy[k] += dy * w;
+      }
+    }
+
+    // ---- pictures ----
+    const tex = {};
+    const param = () => { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); };
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const load = name => new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url(IDS[name]); });
+    function upload(name, img) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); param(); tex[name] = t; }
+
+    function hitMap(img) {
+      const a = document.createElement('canvas'); a.width = a.height = 128;
+      const ac = a.getContext('2d', {willReadFrequently: true}); ac.drawImage(img, 0, 0, 128, 128);
+      alphaMap = ac.getImageData(0, 0, 128, 128).data;
+    }
+
+    // ---- what she does ----
+    const SPOT = {nose: [.5, .54], brow: [.5, .34], cheekR: [.66, .57], cheekL: [.34, .57], mouth: [.505, .645]};
+    // [picture or eye cell, crossfade ms, hold ms, extras]
+    const ACTS = {
+      yawn: [['yawn1', 140, 240], ['yawn2', 140, 200], ['yawn', 170, 900], ['yawn2', 150, 130], ['yawn4', 180, 700]],
+      whistle: [['whistle1', 150, 700], ['whistle2', 100, 700], ['whistle1', 100, 620], ['whistle2', 100, 620]],
+      shifty: [['eye:w', 60, 520], ['eye:e', 60, 600], ['eye:w', 60, 400], ['eye:rest', 60, 260]],
+      roll: [['eye:w', 70, 200], ['eye:wnw', 50, 55], ['eye:nw', 50, 55], ['eye:nnw', 50, 60], ['eye:n', 50, 140], ['eye:nne', 50, 60], ['eye:ne', 50, 55], ['eye:ene', 50, 55], ['eye:e', 50, 240], ['eye:rest', 90, 200], ['deadpan', 120, 700]],
+      sneeze: [['sneeze1', 130, 380], ['half', 90, 120], ['sneeze1', 90, 560], ['sneeze2', 50, 300, {jolt: [.5, .6, 0, 1.5, .34], lean: [0, .03]}], ['dizzy', 110, 620], ['shy', 140, 650]],
+      gum: [['gum1', 130, 800], ['gum2', 180, 460], ['gum3', 200, 760], ['gumpop', 40, 1300, {jolt: [.5, .63, 0, -1.1, .3]}], ['deadpan', 200, 700], ['laugh', 130, 700]],
+      doze: [['half', 450, 700, {lean: [.006, .006]}], ['closed', 320, 500, {lean: [.012, .012]}], ['half', 200, 340], ['closed', 400, 1100, {lean: [.02, .02]}], ['snore', 260, 3400, {lean: [.03, .03], wake: 1}], ['shock', 50, 650, {jolt: [.5, .5, 0, -.9, .3]}]],
+      flirt: [['smug', 130, 520], ['winkr', 80, 420], ['kiss', 120, 560], ['hearts', 120, 900], ['shy', 160, 620]],
+      cheeky: [['winkl', 90, 340], ['tongue', 110, 900], ['grin', 120, 620]],
+      cross: [['cross', 140, 800], ['fish', 130, 800], ['puff', 120, 700, {jolt: [.5, .6, 0, -.25, .3]}], ['laugh', 90, 800]],
+      sad: [['raised', 140, 500], ['cry', 240, 1500], ['shy', 200, 520]],
+      wow: [['stars', 130, 1000], ['grin', 140, 640]],
+      fly: 'fly', tug: 'tug', hair: 'hair'
+    };
+    const ROTATION = ['yawn', 'shifty', 'gum', 'fly', 'flirt', 'roll', 'sneeze', 'hair', 'tug', 'cross', 'whistle', 'doze', 'cheeky', 'wow', 'sad'];
+    // what each part of her answers to
+    const ZONES = {
+      hover: {eyeL: 'winkl', eyeR: 'winkr', nose: 'cross', mouth: 'kiss'},
+      tap: {brow: 'angry', eyeL: 'ouch', eyeR: 'ouch', nose: 'act:sneeze', mouth: 'tongue', cheek: 'puff', chin: 'laugh'}
+    };
+    const zoneAt = (u, v) => {
+      const a = (u - .505) / .225, b = (v - .485) / .33;
+      if (a * a + b * b > 1 || v < .23) return 'hair';
+      if (v < .385) return 'brow';
+      if (Math.abs(v - .455) < .05 && u > .33 && u < .455) return 'eyeL';
+      if (Math.abs(v - .455) < .05 && u > .545 && u < .67) return 'eyeR';
+      if (Math.abs(u - .5) < .055 && v < .6) return 'nose';
+      if (v > .6 && v < .71 && Math.abs(u - .5) < .1) return 'mouth';
+      return v > .71 ? 'chin' : 'cheek';
+    };
+
+    // state
+    let ready = false, alphaMap = null, tStart = 0, last = performance.now();
+    let mx = 0, my = 0, pu = .5, pv = .5, onHead = false, zone = null, zoneSince = 0;
+    let lastInput = -1e9, awake = false, pressed = false, downAt = 0, downU = 0, downV = 0, lastX = 0, lastY = 0, speed = 0, shake = 0;
+    let moodFace = null, moodUntil = 0, pulls = [], lookAt = null;
+    let act = null, actI = 0, actT = 0, rotation = [], nextIdle = 30000;
+    let faceA = 'rest', faceB = 'rest', fadeT = 0, fadeMs = 1;
+    let logical = 'rest', logicalMs = 70, eyeNow = 'rest', eyeNowMs = 40;
+    let nextBlink = 0, blinkStep = -1, blinkT = 0;
+    let leanX = 0, leanY = 0, lvX = 0, lvY = 0, wantLean = [0, 0];
+    let hairI = -1;   // -1 is her own hair, then each colour in turn
+    const pullNow = [0, 0];
+
+    const fileOf = cell => cell === 'rest' ? 'rest' : EYEFILE[cell];
+    const setFace = (n, ms) => { logical = n; logicalMs = ms; };
+    const setEye = (cell, ms) => { if (tex[fileOf(cell)]) { eyeNow = cell; eyeNowMs = ms; } };
+    // one picture on screen at a time, always
+    function show(n, ms, now) {
+      if (!tex[n] || n === faceB) return;
+      faceA = (now - fadeT) / fadeMs > .5 ? faceB : faceA; faceB = n; fadeT = now; fadeMs = Math.min(70, Math.max(1, ms));
+    }
+    function compose(now) {
+      if (logical !== 'rest') show(logical, logicalMs, now);
+      else if (hairI >= 0) show(HAIRS[hairI], 70, now);   // no gaze pictures exist in colour, so she faces front
+      else show(fileOf(eyeNow), eyeNowMs, now);
+    }
+    const ringFor = (dx, dy) => RING[Math.round(((Math.atan2(-dy, dx) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 8)) % 16];
+
+    function startAct(name, now) {
+      endAct();
+      const a = ACTS[name];
+      if (a === 'fly') act = flyAct(); else if (a === 'tug') act = tugAct(); else if (a === 'hair') act = hairAct(); else act = a;
+      actI = -1; actT = now; advance(now);
+    }
+    function endAct() {
+      act = null; fly.style.opacity = 0; hand.style.opacity = 0; lookAt = null;
+      if (handHeld) { handHeld = false; brush = null; pullNow[0] = pullNow[1] = 0; }
+    }
+    function advance(now) {
+      actI++;
+      if (!act || actI >= act.length) { endAct(); return; }
+      const [show, fade, , x] = act[actI]; actT = now;
+      if (show.startsWith('eye:')) { setFace('rest', fade, now); setEye(show.slice(4), fade, now); wantEyes = show.slice(4); }
+      else if (show === 'half' || show === 'closed') { setFace('rest', fade, now); setEye(show, fade, now); wantEyes = show; }
+      else { wantEyes = null; setFace(show, fade, now); }
+      if (x) {
+        if (x.jolt) poke(...x.jolt);
+        wantLean = x.lean || [0, 0];
+        if (x.call) x.call(now);
+      } else wantLean = [0, 0];
+    }
+    let wantEyes = null, handHeld = false, handFrom = [1.4, .9], handTo = [1.4, .9], flyFrom = [1.4, 0], flyTo = [1.4, 0], moveT = 0, moveMs = 1;
+    const place = (el, u, v) => { el.style.left = ((u - .5) * 100 + 50) + '%'; el.style.top = ((v - .5) * 100 + 50) + '%'; };
+    const moveHand = (u, v, ms) => (now) => { handFrom = handTo; handTo = [u, v]; moveT = now; moveMs = ms; };
+    const moveFly = (u, v, ms) => (now) => { flyFrom = flyTo; flyTo = [u, v]; moveT = now; moveMs = ms; };
+
+    function flyAct() {
+      flyTo = [1.35, .02]; fly.style.opacity = 1; lookAt = () => flyPos;
+      const hop = (u, v, ms) => ['rest', 40, ms, {call: moveFly(u, v, ms * .9)}];
+      return [hop(.92, .2, 620), hop(.1, .32, 680), hop(.9, .66, 640), hop(.16, .62, 600), hop(...SPOT.nose, 520),
+        ['cross', 110, 950, {jolt: [.5, .54, 0, .28, .05]}],
+        ['whistle1', 90, 340, {call: moveFly(.5, .3, 280)}], ['deadpan', 110, 480, {call: moveFly(...SPOT.nose, 320)}],
+        ['cross', 90, 560, {jolt: [.5, .54, 0, .28, .05]}],
+        ['whistle2', 90, 620, {call: moveFly(1.5, -.35, 600)}], ['smug', 120, 600]];
+    }
+    function tugAct() {
+      handTo = [1.3, .86]; hand.style.opacity = 1; hand.classList.remove('shut');
+      const g = (u, v, ms, face, grip) => [face, 90, ms, {call: now => { moveHand(u, v, ms * .8)(now); handGrip = grip; }}];
+      return [g(...SPOT.cheekR, 760, 'eye:se', false), g(...SPOT.cheekR, 240, 'shock', 'on'),
+        g(.95, .5, 620, 'ouch', 'pull'), g(.86, .56, 240, 'ouch', 'pull'), g(.98, .48, 240, 'ouch', 'pull'), g(.9, .52, 260, 'ouch', 'pull'),
+        g(1.4, .22, 1000, 'dizzy', 'off'), ['angry', 120, 620]];
+    }
+    let handGrip = false;
+    function hairAct() { return [['pink', 70, 950], ['blue', 70, 850], ['blonde', 70, 950], ['rest', 70, 200]]; }
+
+    // ---- input ----
+    const toUv = (x, y) => { const r = canvas.getBoundingClientRect(); return [((x - r.left) / r.width - .5) * OVER + .5, ((y - r.top) / r.height - .5) * OVER + .5]; };
+    const solid = (u, v) => alphaMap && u >= 0 && v >= 0 && u < 1 && v < 1 && alphaMap[((v * 128 | 0) * 128 + (u * 128 | 0)) * 4 + 3] > 40;
+    function wake(now) { lastInput = now; if (!awake) { awake = true; nextBlink = now + 1600; setEye('half', 90, now); setTimeout(() => awake && setEye('rest', 100, performance.now()), 110); } nextIdle = 30000 + Math.random() * 15000; }
+
+    addEventListener('pointermove', e => {
+      const now = performance.now();
+      const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+      mx = e.clientX; my = e.clientY; [pu, pv] = toUv(mx, my);
+      speed += Math.hypot(dx, dy) * .004;
+      wake(now);
+      if (act && !pressed && act !== ACTS.doze) endAct(); else if (act === ACTS.doze) { actI = act.length - 2; advance(now); }
+      onHead = solid(pu, pv);
+      const z = onHead ? zoneAt(pu, pv) : null;
+      if (z !== zone) { zone = z; zoneSince = now; }
+      wrap.style.cursor = pressed ? 'grabbing' : onHead ? 'grab' : '';
+      // a cursor on the skin rubs it along
+      if (onHead && !pressed) poke(pu, pv, dx * .00035, dy * .00035, .07);
+      if (pressed && brush) {
+        let px = pu - brush.u, py = pv - brush.v; const L = Math.hypot(px, py), lim = .24;
+        if (L > 0) { const k = lim * (1 - Math.exp(-L / lim)) / L; px *= k; py *= k; }
+        brush.px = px; brush.py = py;
+      }
+    });
+    wrap.addEventListener('pointerdown', e => {
+      const now = performance.now(), [u, v] = toUv(e.clientX, e.clientY);
+      if (!solid(u, v)) return;
+      wake(now); endAct(); pressed = true; downAt = now; downU = u; downV = v; takeHold(u, v);
+      moodFace = null; wrap.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    function release() {
+      if (!pressed) return;
+      const now = performance.now(), L = Math.hypot(brush.px, brush.py), z = zoneAt(downU, downV), held = now - downAt;
+      pressed = false; brush = null; wrap.style.cursor = onHead ? 'grab' : '';
+      pulls = pulls.filter(t => now - t < 14000);
+      if (L < .03 && held < 380) {             // a tap
+        if (z === 'hair') hairI = hairI + 1 >= HAIRS.length ? -1 : hairI + 1;
+        else { const r = ZONES.tap[z]; if (r.startsWith('act:')) startAct(r.slice(4), now); else { moodFace = r; moodUntil = now + 1100; } poke(downU, downV, 0, .5, .06); }
+        return;
+      }
+      pulls.push(now);
+      const n = pulls.length;
+      moodFace = n >= 8 ? 'cry' : n >= 5 ? 'angry' : L > .22 ? 'dizzy' : L > .1 ? 'scrunch' : 'deadpan';
+      moodUntil = now + (n >= 5 ? 2600 : 700 + L * 2800);
+    }
+    addEventListener('pointerup', release); addEventListener('pointercancel', release);
+    addEventListener('pointerleave', () => { zone = null; });
+    document.querySelectorAll('.contact-btn').forEach(b => {
+      b.addEventListener('pointerenter', () => { moodFace = 'hearts'; moodUntil = performance.now() + 1e7; });
+      b.addEventListener('pointerleave', () => { moodFace = 'grin'; moodUntil = performance.now() + 700; });
+    });
+    let lastScroll = scrollY, scrollUntil = 0;
+    addEventListener('scroll', () => { const n = performance.now(); if (Math.abs(scrollY - lastScroll) > 2) { scrollUntil = n + 500; lastScroll = scrollY; } wake(n); }, {passive: true});
+
+    let flyPos = [1.4, 0], visible = true;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {threshold: 0}).observe(canvas);
+    new ResizeObserver(() => { const r = Math.min(devicePixelRatio || 1, 2), b = canvas.getBoundingClientRect(); canvas.width = b.width * r; canvas.height = b.height * r; gl.viewport(0, 0, canvas.width, canvas.height); }).observe(canvas);
+
+    // ---- frame ----
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(.04, (now - last) / 1000); last = now;
+      if (!ready || !visible) return;
+      const f = r => 1 - Math.exp(-dt * r);
+
+      speed *= Math.exp(-dt * 6); shake += ((speed > 1.5 ? 1 : 0) - shake) * f(speed > 1.5 ? 1.2 : .9);
+
+      // acts when the page goes quiet
+      if (act) { if (now - actT > act[actI][2]) advance(now); }
+      else if (!reduced && !pressed && tStart && now - Math.max(lastInput, tStart) > nextIdle) {
+        if (!rotation.length) rotation = [...ROTATION];
+        startAct(rotation.shift(), now); lastInput = now; nextIdle = 30000 + Math.random() * 15000;
+        if (!awake) wake(now);
+      }
+
+      // moving props
+      const mk = Math.min(1, (now - moveT) / moveMs), me = mk * mk * (3 - 2 * mk);
+      flyPos = [flyFrom[0] + (flyTo[0] - flyFrom[0]) * me + Math.sin(now * .02) * .012 * (1 - (mk >= 1 ? .85 : 0)), flyFrom[1] + (flyTo[1] - flyFrom[1]) * me + Math.cos(now * .027) * .012 * (1 - (mk >= 1 ? .85 : 0))];
+      place(fly, flyPos[0], flyPos[1]);
+      const hp = [handFrom[0] + (handTo[0] - handFrom[0]) * me, handFrom[1] + (handTo[1] - handFrom[1]) * me];
+      place(hand, hp[0], hp[1]);
+      if (handGrip === 'on' && !handHeld) { takeHold(hp[0], hp[1], .22); handHeld = true; hand.classList.add('shut'); handGrip = 'pull'; }
+      if (handHeld && brush) { brush.px = hp[0] - brush.u; brush.py = hp[1] - brush.v; }
+      if (handGrip === 'off' && handHeld) { handHeld = false; brush = null; hand.classList.remove('shut'); handGrip = false; }
+
+      // which picture
+      let want = 'rest';
+      const pull = brush ? Math.hypot(brush.px, brush.py) : 0;
+      if (act) want = null;
+      else if (pressed) want = pull > .24 ? 'scared' : pull > .1 ? 'ouch' : pull > .02 || zoneAt(downU, downV) !== 'hair' ? 'shock' : 'rest';
+      else if (moodFace && now < moodUntil) want = moodFace;
+      else if (shake > .55) want = shake > .92 ? 'sick' : 'wind';
+      else if (zone && now - zoneSince > 80 && ZONES.hover[zone]) want = ZONES.hover[zone];
+      if (want) setFace(want, want === 'rest' ? 110 : 90, now);
+
+      // eyes: only over the resting face, and they go shut when she is left alone
+      const neutral = logical === 'rest';
+      if (neutral) {
+        if (wantEyes) setEye(wantEyes, 60, now);
+        else if (!awake) setEye('closed', 200, now);
+        else if (blinkStep >= 0) {
+          const s = (now - blinkT) / 62 | 0;
+          if (s !== blinkStep) { blinkStep = s; if (s === 0) setEye('half', 20, now); else if (s === 1) setEye('closed', 20, now); else if (s === 2) setEye('half', 20, now); else blinkStep = -1; }
+        } else {
+          let target;
+          if (lookAt) { const p = lookAt(); target = [p[0] - .5, p[1] - .46]; }
+          else if (now < scrollUntil) target = [0, 1];
+          else target = [pu - .5, pv - .46];
+          setEye(Math.hypot(target[0], target[1]) < .13 ? 'rest' : ringFor(target[0], target[1]), 50, now);
+          if (now > nextBlink) { blinkStep = 0; blinkT = now; setEye('half', 20, now); nextBlink = now + 2200 + Math.random() * 3400; }
+        }
+      }
+
+      compose(now);
+
+      // the head leans toward the pull, the cursor, and whatever the act asks
+      const tx = (pressed || handHeld ? (brush ? brush.px * .16 : 0) : awake ? (pu - .5) * .012 : 0) + wantLean[0] + Math.sin(now * .0009) * .0015;
+      const ty = (pressed || handHeld ? (brush ? brush.py * .16 : 0) : awake ? (pv - .46) * .008 : 0) + wantLean[1] + Math.sin(now * .0013) * .0022;
+      lvX += ((tx - leanX) * 70 - lvX * 8) * dt; lvY += ((ty - leanY) * 70 - lvY * 8) * dt;
+      leanX += lvX * dt; leanY += lvY * dt;
+
+      // skin
+      simLeft += dt;
+      let steps = 0;
+      while (simLeft >= H && steps < 9) { step(H); simLeft -= H; steps++; }
+      if (steps === 9) simLeft = 0;
+      for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) {
+        const k = j * M + i, edge = i === 0 || j === 0 || i === N || j === N;
+        sx[k] = edge ? ux[k] : (ux[k] * 4 + ux[k - 1] + ux[k + 1] + ux[k - M] + ux[k + M]) / 8;
+        sy[k] = edge ? uy[k] : (uy[k] * 4 + uy[k - 1] + uy[k + 1] + uy[k - M] + uy[k + M]) / 8;
+      }
+      untangle();
+      for (let k = 0, o = 0; k < count; k++) {
+        dyn[o++] = sx[k]; dyn[o++] = sy[k];
+        const r = k % M, c = k / M | 0;
+        let sh = 1;
+        if (r > 0 && r < N && c > 0 && c < N) sh = Math.max(.86, Math.min(1.16, 1 - ((sx[k + 1] - sx[k - 1]) + (sy[k + M] - sy[k - M])) * 1.8));
+        dyn[o++] = sh;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
+
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[faceA] || tex.rest);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[faceB] || tex.rest);
+      gl.uniform1f(U.fade, Math.min(1, (now - fadeT) / fadeMs));
+      gl.uniform2f(U.lean, leanX, leanY);
+      gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+    }
+
+    (async () => {
+      const base = await load('rest');
+      if (!base) return;
+      upload('rest', base); hitMap(base);
+      document.getElementById('faceFallback').style.visibility = 'hidden';
+      wrap.classList.remove('portrait-missing');
+      ready = true; tStart = performance.now(); requestAnimationFrame(frame);
+      const take = async n => { const img = await load(n); if (img) upload(n, img); };
+      await take('closed'); await take('half');
+      const names = Object.keys(IDS).filter(n => !['rest', 'closed', 'half'].includes(n));
+      let i = 0;
+      await Promise.all(Array.from({length: 6}, async () => { while (i < names.length) await take(names[i++]); }));
+    })();
+  })();
+</script>
+
+<script>
+  // Ballpit: React Bits' satin sphere shaders, rendered in one instanced WebGL2 draw.
+  (() => {
+    const canvas = document.getElementById('ballpit');
+    const root = canvas.parentElement;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const settings = {
+      count: 35, colors: ['#8099cc', '#d9b66f', '#ffffff'], material: 'satin',
+      minSize: .4, maxSize: .8, gravity: .3, drift: .3, followCursor: true,
+      grab: false, clickEffect: 'none', exposure: .9
+    };
+    const vertexSource = "#version 300 es\r\nprecision highp float;\r\nlayout(location = 0) in vec2 aCorner;\r\nlayout(location = 1) in vec4 aSphere;\r\nlayout(location = 2) in vec4 aColor;\r\nlayout(location = 3) in vec4 aShade;\r\nuniform mat4 uProj;\r\nuniform float uCameraZ;\r\nuniform float uPixel;\r\nout vec3 vPoint;\r\nflat out vec3 vCenter;\r\nflat out float vRadius;\r\nflat out vec4 vColor;\r\nflat out vec4 vShade;\r\nvoid main() {\r\n  vec3 c = vec3(aSphere.xy, aSphere.z - uCameraZ);\r\n  float r = aSphere.w;\r\n  float d = length(c);\r\n  vec3 toCamera = -c / d;\r\n  vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), toCamera));\r\n  vec3 up = cross(toCamera, right);\r\n  float reach = r * d / sqrt(max(d * d - r * r, 1e-4)) + uPixel * d * 2.0;\r\n  vec3 p = c + (right * aCorner.x + up * aCorner.y) * reach;\r\n  vPoint = p;\r\n  vCenter = c;\r\n  vRadius = r;\r\n  vColor = aColor;\r\n  vShade = aShade;\r\n  gl_Position = uProj * vec4(p, 1.0);\r\n}";
+    const fragmentSource = "#version 300 es\r\nprecision highp float;\r\nin vec3 vPoint;\r\nflat in vec3 vCenter;\r\nflat in float vRadius;\r\nflat in vec4 vColor;\r\nflat in vec4 vShade;\r\nuniform mat4 uProj;\r\nuniform vec3 uLightPos;\r\nuniform vec3 uLight;\r\nuniform float uExposure;\r\nuniform float uShadow;\r\nuniform vec4 uSurface;\r\nuniform vec2 uExtra;\r\nout vec4 outColor;\r\n\r\nconst float PI = 3.14159265;\r\n\r\nfloat lobe(vec3 d, vec3 axis, float sharp) {\r\n  return pow(max(dot(d, axis), 0.0), sharp) * (sharp + 1.0) * 0.16;\r\n}\r\n\r\nvec3 studio(vec3 d, float rough) {\r\n  float r = clamp(rough, 0.0, 1.0);\r\n  float sharp = mix(60.0, 1.2, sqrt(r));\r\n  vec3 col = mix(vec3(0.085, 0.085, 0.09), vec3(0.38, 0.38, 0.39), smoothstep(-0.7, 0.9, d.y));\r\n  col += vec3(1.0, 0.99, 0.97) * 2.6 * lobe(d, normalize(vec3(-0.42, 0.78, 0.47)), sharp);\r\n  col += vec3(0.97, 0.98, 1.0) * 1.1 * lobe(d, normalize(vec3(0.78, 0.22, 0.58)), sharp * 0.7);\r\n  col += vec3(1.0) * 1.3 * lobe(d, normalize(vec3(0.15, 0.55, -0.82)), sharp * 0.8);\r\n  return col;\r\n}\r\n\r\nvec2 envBRDF(float NoV, float rough) {\r\n  vec4 c0 = vec4(-1.0, -0.0275, -0.572, 0.022);\r\n  vec4 c1 = vec4(1.0, 0.0425, 1.04, -0.04);\r\n  vec4 r = rough * c0 + c1;\r\n  float a = min(r.x * r.x, exp2(-9.28 * NoV)) * r.x + r.y;\r\n  return vec2(-1.04, 1.04) * a + r.zw;\r\n}\r\n\r\nfloat ggx(float NoH, float a) {\r\n  float a2 = a * a;\r\n  float d = NoH * NoH * (a2 - 1.0) + 1.0;\r\n  return a2 / (PI * d * d);\r\n}\r\n\r\nfloat smith(float NoV, float NoL, float a) {\r\n  float k = a * 0.5;\r\n  return 0.25 / max((NoV * (1.0 - k) + k) * (NoL * (1.0 - k) + k), 1e-4);\r\n}\r\n\r\nvec3 aces(vec3 x) {\r\n  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);\r\n}\r\n\r\nvoid main() {\r\n  vec3 rd = normalize(vPoint);\r\n  float b = dot(vCenter, rd);\r\n  float h = length(vCenter - rd * b);\r\n  float r = vRadius;\r\n  float aa = max(fwidth(h), 1e-5);\r\n  float cover = clamp((r - h) / aa + 0.5, 0.0, 1.0);\r\n  if (cover <= 0.002) discard;\r\n  float hc = min(h, r * 0.9995);\r\n  float t = b - sqrt(r * r - hc * hc);\r\n  vec3 pos = rd * t;\r\n  vec3 n = normalize(pos - vCenter);\r\n  vec4 clip = uProj * vec4(pos, 1.0);\r\n  gl_FragDepth = clamp(clip.z / clip.w * 0.5 + 0.5, 0.0, 1.0);\r\n\r\n  vec3 v = -rd;\r\n  vec3 albedo = vColor.rgb;\r\n  bool lamp = vColor.a > 0.5;\r\n  vec3 dn = fwidth(n);\r\n  float rough = sqrt(min(uSurface.x * uSurface.x + dot(dn, dn) * 0.6, 1.0));\r\n  float metal = uSurface.y;\r\n  float coat = uSurface.z;\r\n  float coatRough = sqrt(min(uSurface.w * uSurface.w + dot(dn, dn) * 0.6, 1.0));\r\n  float NoV = clamp(dot(n, v), 1e-4, 1.0);\r\n  vec3 R = reflect(-v, n);\r\n\r\n  float occlusion = vShade.w * smoothstep(-0.15, 0.9, dot(n, vShade.xyz));\r\n  float ao = 1.0 - uShadow * occlusion;\r\n  float specAo = 1.0 - uShadow * occlusion * 0.7;\r\n\r\n  vec3 L = uLightPos - pos;\r\n  float dist2 = dot(L, L);\r\n  L *= inversesqrt(dist2);\r\n  vec3 radiance = lamp ? vec3(0.0) : uLight / (dist2 + 1.0);\r\n  float NoL = clamp(dot(n, L), 0.0, 1.0);\r\n  vec3 H = normalize(L + v);\r\n  float NoH = clamp(dot(n, H), 0.0, 1.0);\r\n  float VoH = clamp(dot(v, H), 0.0, 1.0);\r\n\r\n  vec3 F0 = mix(vec3(0.04), albedo, metal);\r\n  vec2 ab = envBRDF(NoV, rough);\r\n  vec3 Fr = max(vec3(1.0 - rough), F0) - F0;\r\n  vec3 kS = F0 + Fr * pow(1.0 - NoV, 5.0);\r\n  vec3 diffuseColor = albedo * (1.0 - metal);\r\n  vec3 irradiance = studio(n, 1.0) * 1.15;\r\n  vec3 envSpec = studio(R, rough) * (F0 * ab.x + ab.y);\r\n  vec3 col = diffuseColor * irradiance * (1.0 - kS) * ao + envSpec * specAo;\r\n  vec3 F = F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0);\r\n  float a = max(rough * rough, 0.06);\r\n  vec3 spec = ggx(NoH, a) * smith(NoV, NoL, a) * F;\r\n  float wrap = clamp((dot(n, L) + 0.3) / 1.3, 0.0, 1.0);\r\n  col += (diffuseColor * (1.0 - F) / PI * wrap + spec * NoL) * radiance;\r\n  vec3 sh = normalize(L + n * 0.1);\r\n  float scatter = pow(clamp(dot(v, -sh), 0.0, 1.0), 2.0) * 10.0 + 0.04;\r\n  col += scatter * albedo * radiance * 0.03 * uExtra.x;\r\n  float alpha = 1.0;\r\n  if (uExtra.y > 0.5) {\r\n    float rim = pow(1.0 - NoV, 2.5);\r\n    col += albedo * (studio(-R, 1.0) * 0.35 + 0.06) * (1.0 - rim);\r\n    col += radiance * albedo * pow(max(dot(-v, L), 0.0), 3.0) * 0.08;\r\n    alpha = mix(0.5, 0.96, rim);\r\n  }\r\n  if (coat > 0.0) {\r\n    float Fc = 0.04 + 0.96 * pow(1.0 - NoV, 5.0);\r\n    float ca = max(coatRough * coatRough, 0.03);\r\n    vec3 coatEnv = studio(R, coatRough) * Fc;\r\n    float coatSpec = ggx(NoH, ca) * smith(NoV, NoL, ca) * (0.04 + 0.96 * pow(1.0 - VoH, 5.0)) * NoL;\r\n    col = col * (1.0 - Fc * coat) + (coatEnv * specAo + radiance * coatSpec) * coat;\r\n    alpha = mix(alpha, 1.0, Fc * coat);\r\n  }\r\n  if (lamp) col += uLight * 0.0025 * (0.4 + 0.6 * albedo);\r\n  col = aces(col * uExposure);\r\n  col = pow(col, vec3(1.0 / 2.2));\r\n  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;\r\n  float a2 = alpha * cover;\r\n  outColor = vec4(col * a2, a2);\r\n}";
+    const cameraZ = 20, baseTan = Math.tan(50 * Math.PI / 360), stride = 12;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    let dispose = () => {};
+
+    function start() {
+      if (motion.matches) return;
+      const gl = canvas.getContext('webgl2', {
+        alpha: true, premultipliedAlpha: true, antialias: false, depth: true, stencil: false
+      });
+      if (!gl) return;
+      let program, vao, quad, instances, resizeObserver, intersection, raf = 0;
+      let alive = true, visible = true, last = 0, rendered = 0, elapsed = 0;
+      const shaders = [];
+      const projection = new Float32Array(16), uniforms = {};
+      const view = { halfW: 9, halfH: 9, tan: baseTan, width: 1, height: 1, fit: 1 };
+      const pointer = { x: 0, y: 0, inside: false, blocked: false };
+      const cursor = { x: 0, y: 0, radius: 0 };
+      const light = { x: 0, y: 0, z: 6 };
+      const balls = [], data = new Float32Array(settings.count * stride);
+      const palette = settings.colors.map(hex => [1, 3, 5].map(i =>
+        Math.pow(parseInt(hex.slice(i, i + 2), 16) / 255, 2.2)));
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        if (!shader) throw new Error('Shader unavailable');
+        shaders.push(shader);
+        gl.shaderSource(shader, source); gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error('Shader failed');
+        return shader;
+      }
+      function cleanup() {
+        alive = false; cancelAnimationFrame(raf); raf = 0;
+        resizeObserver?.disconnect(); intersection?.disconnect();
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerdown', down);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', cancel);
+        window.removeEventListener('pointerout', out);
+        document.removeEventListener('visibilitychange', visibility);
+        canvas.classList.remove('is-ready');
+        if (instances) gl.deleteBuffer(instances);
+        if (quad) gl.deleteBuffer(quad);
+        if (vao) gl.deleteVertexArray(vao);
+        if (program) gl.deleteProgram(program);
+        shaders.forEach(shader => gl.deleteShader(shader));
+      }
+      function locate(event) {
+        const r = root.getBoundingClientRect();
+        const x = (event.clientX - r.left) / Math.max(1, r.width);
+        const y = (event.clientY - r.top) / Math.max(1, r.height);
+        return { x: (x * 2 - 1) * view.halfW, y: (1 - y * 2) * view.halfH,
+          inside: x >= 0 && x <= 1 && y >= 0 && y <= 1 };
+      }
+      function interactive(target) {
+        return target instanceof Element && !!target.closest(
+          'button, a, input, textarea, select, label, dialog, [role="button"]');
+      }
+      function move(event) {
+        if (!settings.followCursor || pointer.blocked || event.pointerType === 'touch' || interactive(event.target)) {
+          leave(); return;
+        }
+        Object.assign(pointer, locate(event));
+      }
+      function down(event) {
+        // No grabbing or burst. Controls retain their normal pointer behavior.
+        pointer.blocked = interactive(event.target);
+        if (pointer.blocked) { leave(); return; }
+        move(event);
+      }
+      function up(event) {
+        pointer.blocked = false;
+        if (event.pointerType === 'touch') leave();
+      }
+      function leave() { pointer.inside = false; }
+      function cancel() { pointer.blocked = false; leave(); }
+      function out(event) { if (!event.relatedTarget) cancel(); }
+      function schedule() {
+        if (alive && visible && !document.hidden && !raf) raf = requestAnimationFrame(frame);
+      }
+      function visibility() {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = 0; last = 0; rendered = 0; }
+        else schedule();
+      }
+      function resize() {
+        view.width = Math.max(1, root.clientWidth);
+        view.height = Math.max(1, root.clientHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        canvas.width = Math.round(view.width * dpr);
+        canvas.height = Math.round(view.height * dpr);
+        const aspect = view.width / view.height;
+        view.tan = aspect > 1.5 ? baseTan * 1.5 / aspect : baseTan;
+        view.halfH = view.tan * cameraZ; view.halfW = view.halfH * aspect;
+        view.fit = clamp(Math.sqrt(view.halfW * view.halfH /
+          (baseTan * baseTan * cameraZ * cameraZ * 1.5)), .4, 1);
+        projection.fill(0);
+        const f = 1 / view.tan, near = 1, far = 80;
+        projection[0] = f / aspect; projection[5] = f;
+        projection[10] = (far + near) / (near - far); projection[11] = -1;
+        projection[14] = 2 * far * near / (near - far);
+        for (const b of balls) {
+          b.r = b.size * view.fit;
+          b.x = clamp(b.x, -view.halfW + b.r, view.halfW - b.r);
+          b.y = clamp(b.y, -view.halfH + b.r, view.halfH - b.r);
+        }
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        last = 0; schedule();
+      }
+      function step(dt) {
+        const follow = 1 - Math.exp(-dt / .1);
+        cursor.x += (pointer.x - cursor.x) * follow;
+        cursor.y += (pointer.y - cursor.y) * follow;
+        cursor.radius += ((pointer.inside ? view.fit : 0) - cursor.radius) * follow;
+        const drag = Math.pow(.9975, dt * 60);
+        for (const b of balls) {
+          b.vy -= settings.gravity * dt;
+          b.vx += Math.sin(elapsed * .7 + b.phase) * settings.drift * dt;
+          b.vz += Math.cos(elapsed * .5 + b.phase) * settings.drift * .2 * dt;
+          if (cursor.radius > .01) {
+            const dx = b.x - cursor.x, dy = b.y - cursor.y;
+            const d = Math.hypot(dx, dy) || .001, reach = b.r + cursor.radius + .5;
+            if (d < reach) {
+              const force = (1 - d / reach) * 8 * dt;
+              b.vx += dx / d * force; b.vy += dy / d * force;
+            }
+          }
+          b.vx *= drag; b.vy *= drag; b.vz *= drag;
+          b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+          const limits = [view.halfW - b.r, view.halfH - b.r, Math.max(0, 2 - b.r)];
+          for (let axis = 0; axis < 3; axis++) {
+            const p = ['x','y','z'][axis], v = ['vx','vy','vz'][axis];
+            if (Math.abs(b[p]) > limits[axis]) {
+              b[p] = Math.sign(b[p]) * limits[axis]; b[v] *= -.85;
+            }
+          }
+        }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, sum = a.r + b.r;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 >= sum * sum || d2 < 1e-9) continue;
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, nz = dz / d;
+          const correction = (sum - d) * .5;
+          a.x -= nx * correction; a.y -= ny * correction; a.z -= nz * correction;
+          b.x += nx * correction; b.y += ny * correction; b.z += nz * correction;
+          const speed = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny + (b.vz - a.vz) * nz;
+          if (speed < 0) {
+            const impulse = -speed * .925;
+            a.vx -= impulse * nx; a.vy -= impulse * ny; a.vz -= impulse * nz;
+            b.vx += impulse * nx; b.vy += impulse * ny; b.vz += impulse * nz;
+          }
+        }
+      }
+      function draw() {
+        // Neighbor occlusion for the satin shader.
+        for (const b of balls) { b.sx = 0; b.sy = 0; b.sz = 0; b.occ = 0; }
+        for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j], dx = b.x-a.x, dy = b.y-a.y, dz = b.z-a.z;
+          const d = Math.hypot(dx,dy,dz) || .001, sum = a.r + b.r;
+          if (d >= sum * 1.4) continue;
+          const w = clamp(1 - (d - sum) / (sum * .4), 0, 1) / d;
+          a.sx += dx*w; a.sy += dy*w; a.sz += dz*w; a.occ += w*d;
+          b.sx -= dx*w; b.sy -= dy*w; b.sz -= dz*w; b.occ += w*d;
+        }
+        for (let i = 0; i < balls.length; i++) {
+          const b = balls[i], o = i * stride, c = palette[i % palette.length];
+          const len = Math.hypot(b.sx,b.sy,b.sz) || 1;
+          data.set([b.x,b.y,b.z,b.r,c[0],c[1],c[2],0,b.sx/len,b.sy/len,b.sz/len,Math.min(1,b.occ*.55)], o);
+        }
+        gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(program); gl.bindVertexArray(vao);
+        gl.uniformMatrix4fv(uniforms.uProj, false, projection);
+        gl.uniform1f(uniforms.uCameraZ, cameraZ);
+        gl.uniform1f(uniforms.uPixel, 2 * view.tan / canvas.height);
+        gl.uniform3f(uniforms.uLightPos, light.x, light.y, light.z - cameraZ);
+        gl.uniform3f(uniforms.uLight, 60, 60, 60);
+        gl.uniform1f(uniforms.uExposure, settings.exposure);
+        gl.uniform1f(uniforms.uShadow, .6);
+        gl.uniform4f(uniforms.uSurface, .42, 0, .35, .22);
+        gl.uniform2f(uniforms.uExtra, 1, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, instances);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, balls.length);
+        gl.bindVertexArray(null);
+        canvas.classList.add('is-ready');
+      }
+      function frame(now) {
+        raf = 0;
+        if (!alive || !visible || document.hidden || gl.isContextLost()) { last = 0; rendered = 0; return; }
+        // Cap rendering at 30 fps to share the GPU with the living portrait.
+        if (!rendered || now - rendered >= 1000 / 30 - 1) {
+          const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 30;
+          last = now; rendered = now; elapsed += dt;
+          const steps = Math.max(1, Math.ceil(dt / (1 / 60)));
+          for (let i = 0; i < steps; i++) step(dt / steps);
+          const follow = 1 - Math.exp(-dt * 5);
+          const lx = pointer.inside ? pointer.x : 0, ly = pointer.inside ? pointer.y : view.halfH * .75;
+          light.x += (lx - light.x) * follow; light.y += (ly - light.y) * follow;
+          draw();
+        }
+        schedule();
+      }
+      try {
+        program = gl.createProgram(); vao = gl.createVertexArray();
+        quad = gl.createBuffer(); instances = gl.createBuffer();
+        if (!program || !vao || !quad || !instances) throw new Error('WebGL resources unavailable');
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Program failed');
+        for (const name of ['uProj','uCameraZ','uPixel','uLightPos','uLight','uExposure','uShadow','uSurface','uExtra'])
+          uniforms[name] = gl.getUniformLocation(program, name);
+        gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, instances);
+        gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+        for (let i = 0; i < 3; i++) {
+          gl.enableVertexAttribArray(i + 1);
+          gl.vertexAttribPointer(i + 1,4,gl.FLOAT,false,stride*4,i*16);
+          gl.vertexAttribDivisor(i + 1,1);
+        }
+        gl.bindVertexArray(null); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        resize();
+        for (let i = 0; i < settings.count; i++) {
+          const size = settings.minSize + Math.random() * (settings.maxSize - settings.minSize);
+          const r = size * view.fit;
+          balls.push({ size, r, x: (Math.random()*2-1)*(view.halfW-r),
+            y: (Math.random()*2-1)*(view.halfH-r), z: (Math.random()*2-1)*(2-r),
+            vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3, vz: 0,
+            phase: Math.random()*Math.PI*2, sx: 0, sy: 0, sz: 0, occ: 0 });
+        }
+        resizeObserver = new ResizeObserver(resize); resizeObserver.observe(root);
+        intersection = new IntersectionObserver(entries => {
+          visible = entries.some(entry => entry.isIntersecting);
+          if (!visible) { cancelAnimationFrame(raf); raf = 0; last = 0; rendered = 0; leave(); }
+          else schedule();
+        });
+        intersection.observe(root);
+        window.addEventListener('pointermove', move, { passive: true });
+        window.addEventListener('pointerdown', down, { passive: true });
+        window.addEventListener('pointerup', up, { passive: true });
+        window.addEventListener('pointercancel', cancel, { passive: true });
+        window.addEventListener('pointerout', out, { passive: true });
+        document.addEventListener('visibilitychange', visibility);
+        dispose = cleanup; schedule();
+      } catch { cleanup(); }
+    }
+    function refresh() { dispose(); dispose = () => {}; start(); }
+    motion.addEventListener('change', refresh);
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault(); dispose(); dispose = () => {};
+    });
+    canvas.addEventListener('webglcontextrestored', refresh);
+    start();
+  })();
+</script>
+<script>
+  (() => {
+    const card = document.querySelector('.card-content');
+    const area = card.querySelector('.curtain-area');
+    const content = document.getElementById('lower-content');
+    const control = card.querySelector('.cord-control');
+    const button = control.querySelector('.cord-button');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let open = true, drag = null, suppressClick = false, timer = 0;
+
+    function setOpen(next) {
+      open = next;
+      if (!next && content.contains(document.activeElement)) button.focus();
+      content.inert = !next;
+      card.classList.toggle('curtain-closed', !next);
+      area.classList.toggle('is-closed', !next);
+      control.classList.toggle('is-open', next);
+      button.setAttribute('aria-expanded', String(next));
+      button.setAttribute('aria-label', next ? 'Close curtain' : 'Open curtain');
+    }
+    function armAuto() {
+      if (!motion.matches) timer = setTimeout(() => setOpen(true), 2500);
+    }
+
+    area.classList.add('is-initializing');
+    card.classList.add('curtain-active');
+    setOpen(motion.matches);
+    requestAnimationFrame(() => requestAnimationFrame(() => area.classList.remove('is-initializing')));
+    if (!motion.matches) {
+      if (document.readyState === 'complete') armAuto();
+      else window.addEventListener('load', armAuto, { once: true });
+    }
+    motion.addEventListener('change', () => {
+      if (motion.matches) { clearTimeout(timer); setOpen(true); }
+    });
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || drag) return;
+      suppressClick = false;
+      drag = { id: event.pointerId, y: event.clientY, distance: 0 };
+      button.classList.add('is-dragging');
+      button.setPointerCapture(event.pointerId);
+    });
+    button.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const pull = Math.max(0, event.clientY - drag.y);
+      drag.distance = Math.max(drag.distance, Math.abs(event.clientY - drag.y));
+      button.style.setProperty('--pull', Math.min(pull, 80) + 'px');
+    });
+    function release(event, cancelledDrag) {
+      if (!drag || event.pointerId !== drag.id) return;
+      const distance = Math.max(0, event.clientY - drag.y);
+      suppressClick = drag.distance > 6 || distance > 6;
+      drag = null;
+      button.classList.remove('is-dragging');
+      button.style.removeProperty('--pull');
+      if (!cancelledDrag && distance >= 40) setOpen(!open);
+    }
+    button.addEventListener('pointerup', event => release(event, false));
+    button.addEventListener('pointercancel', event => release(event, true));
+    button.addEventListener('lostpointercapture', event => release(event, true));
+    button.addEventListener('click', event => {
+      if (event.detail && suppressClick) { suppressClick = false; return; }
+      setOpen(!open);
+    });
+  })();
+</script>
+</body>
+</html>
